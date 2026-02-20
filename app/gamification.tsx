@@ -148,8 +148,8 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.label,
   },
   backPlaceholder: {
-    width: 40,
-    height: 40,
+    width: theme.sizes.avatarMd,
+    height: theme.sizes.avatarMd,
   },
   leaderboardWrapper: {
     marginHorizontal: -theme.spacing.p4,
