@@ -127,8 +127,8 @@ export default function EventsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-}) ; 
+})) ; 

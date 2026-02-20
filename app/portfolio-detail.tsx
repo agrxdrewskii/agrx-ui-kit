@@ -107,8 +107,8 @@ export default function PortfolioDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-}) ; 
+})) ; 

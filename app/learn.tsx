@@ -91,8 +91,8 @@ export default function LearnScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-}) ; 
+})) ; 
