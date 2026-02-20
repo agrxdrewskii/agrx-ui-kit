@@ -17,11 +17,11 @@ export interface ModeAwareLabelProps {
 function ModeAwareLabelComponent({ simple, advanced, style }: ModeAwareLabelProps): React.JSX.Element {
   const mode = useModeStore((s) => s.mode);
 
-  return (
-    <Text style={[styles.text, style]}>
-      {mode === 'simple' ? simple : advanced}
-    </Text>
-  );
+    return (
+      <Text style={{ ...styles.text, ...style }}>
+        {mode === 'simple' ? simple : advanced}
+      </Text>
+    );
 }
 
 ModeAwareLabelComponent.displayName = 'ModeAwareLabel';
