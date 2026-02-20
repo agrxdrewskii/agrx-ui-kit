@@ -4,18 +4,20 @@ import { renderHook } from '@testing-library/react-native';
 import { useResponsiveValue, useBreakpoint } from '@/hooks/useResponsiveValue';
 import type { ResponsiveValue } from '@/theme/responsive';
 
-// jest-expo runs in jsdom; useWindowDimensions always returns the window size.
-// We mock the module directly so we can control the width in each test.
-jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
-  default: jest.fn(),
-}));
+// We need to control useWindowDimensions to test breakpoint logic.
+// The cleanest approach in jest-expo is to spy on the hook after import.
+let mockWidth = 375;
 
-import useWindowDimensions from 'react-native/Libraries/Utilities/useWindowDimensions';
+jest.mock('react-native', () => {
+  const RN = jest.requireActual('react-native');
+  return {
+    ...RN,
+    useWindowDimensions: () => ({ width: mockWidth, height: 844, scale: 2, fontScale: 1 }),
+  };
+});
 
-const mockUWD = useWindowDimensions as jest.Mock;
-
-function mockWidth(width: number) {
-  mockUWD.mockReturnValue({ width, height: 844, scale: 2, fontScale: 1 });
+function setWidth(width: number) {
+  mockWidth = width;
 }
 
 const map: ResponsiveValue<string> = {
@@ -26,37 +28,37 @@ const map: ResponsiveValue<string> = {
 
 describe('useResponsiveValue', () => {
   it('returns compact value when width < 768', () => {
-    mockWidth(375);
+    setWidth(375);
     const { result } = renderHook(() => useResponsiveValue(map));
     expect(result.current).toBe('phone-value');
   });
 
   it('returns regular value when width >= 768 and < 1024', () => {
-    mockWidth(768);
+    setWidth(768);
     const { result } = renderHook(() => useResponsiveValue(map));
     expect(result.current).toBe('tablet-value');
   });
 
   it('returns regular value at 1023 (just below expanded threshold)', () => {
-    mockWidth(1023);
+    setWidth(1023);
     const { result } = renderHook(() => useResponsiveValue(map));
     expect(result.current).toBe('tablet-value');
   });
 
   it('returns expanded value when width >= 1024', () => {
-    mockWidth(1024);
+    setWidth(1024);
     const { result } = renderHook(() => useResponsiveValue(map));
     expect(result.current).toBe('desktop-value');
   });
 
   it('returns expanded value at large desktop widths', () => {
-    mockWidth(2560);
+    setWidth(2560);
     const { result } = renderHook(() => useResponsiveValue(map));
     expect(result.current).toBe('desktop-value');
   });
 
   it('works with numeric values', () => {
-    mockWidth(375);
+    setWidth(375);
     const numMap: ResponsiveValue<number> = { compact: 20, regular: 32, expanded: 48 };
     const { result } = renderHook(() => useResponsiveValue(numMap));
     expect(result.current).toBe(20);
@@ -65,19 +67,19 @@ describe('useResponsiveValue', () => {
 
 describe('useBreakpoint', () => {
   it('returns "compact" for phone widths', () => {
-    mockWidth(390);
+    setWidth(390);
     const { result } = renderHook(() => useBreakpoint());
     expect(result.current).toBe('compact');
   });
 
   it('returns "regular" for tablet widths', () => {
-    mockWidth(820);
+    setWidth(820);
     const { result } = renderHook(() => useBreakpoint());
     expect(result.current).toBe('regular');
   });
 
   it('returns "expanded" for desktop widths', () => {
-    mockWidth(1440);
+    setWidth(1440);
     const { result } = renderHook(() => useBreakpoint());
     expect(result.current).toBe('expanded');
   });
