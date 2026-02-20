@@ -110,11 +110,49 @@ const theme = {
     lg: { shadowOpacity: 0 },
     xl: { shadowOpacity: 0 },
   },
-  button: {
-    soft: { background: '#2C2C2E', backgroundHover: '#3A3A3C', border: '#48484A', text: '#FFFFFF' },
-    ghost: { background: 'transparent', backgroundHover: 'rgba(255,255,255,0.08)', border: '#48484A', borderHover: '#636366', text: '#FFFFFF' },
-  },
-};
+    button: {
+      soft: { background: '#2C2C2E', backgroundHover: '#3A3A3C', border: '#48484A', text: '#FFFFFF' },
+      ghost: { background: 'transparent', backgroundHover: 'rgba(255,255,255,0.08)', border: '#48484A', borderHover: '#636366', text: '#FFFFFF' },
+    },
+    card: {
+      blurIntensity: 40,
+      blurTint: 'dark' as const,
+      shadowColor: '#000000',
+      innerHighlight: 'rgba(255,255,255,0.08)',
+    },
+    nav: {
+      indicatorBg: '#0A84FF',
+      activeIcon: '#1C1C1E',
+      activeLabel: '#FFFFFF',
+      borderTop: 'rgba(255,255,255,0.14)',
+      borderSide: 'rgba(255,255,255,0.08)',
+      borderBottom: 'rgba(255,255,255,0.04)',
+      fabGradient: ['#0A84FF', '#1A3A5C'] as const,
+      fabIcon: '#1C1C1E',
+      fabShadow: '#0A84FF',
+      fabBorder: 'rgba(255,255,255,0.12)',
+    },
+    chart: {
+      gain: '#30D158',
+      loss: '#FF453A',
+      gainFill: 'rgba(48,209,88,0.12)',
+      lossFill: 'rgba(255,69,58,0.12)',
+      neutral: '#8E8E93',
+      volumeOpacity: 0.5,
+      wickUp: '#30D158',
+      wickDown: '#FF453A',
+      volumeUp: 'rgba(48,209,88,0.5)',
+      volumeDown: 'rgba(255,69,58,0.5)',
+      grid: '#2C2C2E',
+      crosshair: '#636366',
+      background: '#000000',
+      indicators: {},
+      gainCB: '#30D158',
+      lossCB: '#FF453A',
+      gainFillCB: 'rgba(48,209,88,0.12)',
+      lossFillCB: 'rgba(255,69,58,0.12)',
+    },
+  };
 
 export const useUnistyles = () => ({ theme, rt: {} });
 
