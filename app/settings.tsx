@@ -83,7 +83,7 @@ export default function SettingsScreen() {
   );
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Settings screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Settings screen" accessibilityRole="none">
     <SettingsScreenLayout
       onBack={handleBack}
       onLogout={handleLogout}
