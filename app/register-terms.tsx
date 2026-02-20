@@ -119,6 +119,9 @@ export default function RegisterTermsScreen() {
 }
 
 const styles = StyleSheet.create((theme) => ({
+  root: {
+    flex: 1,
+  },
   container: {
     gap: theme.spacing.p4,
   },
