@@ -82,21 +82,21 @@ describe('TradeScreenLayout', () => {
     });
   });
 
-  describe('market rows', () => {
-    it('renders all market symbols', () => {
-      render(<TradeScreenLayout {...DEFAULT_PROPS} />);
-      MARKETS.forEach((m) => {
-        expect(screen.getByLabelText(new RegExp(m.symbol))).toBeTruthy();
+    describe('market rows', () => {
+      it('renders all market symbols', () => {
+        render(<TradeScreenLayout {...DEFAULT_PROPS} />);
+        MARKETS.forEach((m) => {
+          expect(screen.getByLabelText(`${m.symbol} ${m.price} ${m.change}`)).toBeTruthy();
+        });
+      });
+
+      it('calls onMarketPress with symbol when row pressed', () => {
+        const onMarketPress = jest.fn();
+        render(<TradeScreenLayout {...DEFAULT_PROPS} onMarketPress={onMarketPress} />);
+        fireEvent.press(screen.getByLabelText('OPAP €15.20 +1.5%'));
+        expect(onMarketPress).toHaveBeenCalledWith('OPAP');
       });
     });
-
-    it('calls onMarketPress with symbol when row pressed', () => {
-      const onMarketPress = jest.fn();
-      render(<TradeScreenLayout {...DEFAULT_PROPS} onMarketPress={onMarketPress} />);
-      fireEvent.press(screen.getByLabelText(/OPAP/));
-      expect(onMarketPress).toHaveBeenCalledWith('OPAP');
-    });
-  });
 
   describe('top gainers section', () => {
     it('renders "Hot Right Now" in simple mode', () => {
