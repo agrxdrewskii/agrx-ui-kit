@@ -142,6 +142,9 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create((theme) => ({
+  root: {
+    flex: 1,
+  },
   section: {
     gap: theme.spacing.p5,
   },
