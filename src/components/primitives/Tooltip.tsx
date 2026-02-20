@@ -28,7 +28,7 @@ function TooltipComponent({ children, style, content }: TooltipProps): React.JSX
       >
         {children}
       </Pressable>
-        {visible && (
+      {visible && (
           <View
             style={styles.tooltip}
             accessibilityLiveRegion="polite"
