@@ -122,20 +122,22 @@ export default function CommunityScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Community screen" accessibilityRole="none">
-      <CommunityFeedLayout
-        posts={posts}
-        topics={MOCK_TOPICS}
-        onLike={handleLike}
-        onComment={handleComment}
-        onShare={handleShare}
-        onPostPress={handlePostPress}
-        onPost={handlePost}
-        onTopicPress={handleTopicPress}
-        onSymbolPress={handleSymbolPress}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Community">
+      <View style={styles.root} accessibilityLabel="Community screen" accessibilityRole="none">
+        <CommunityFeedLayout
+          posts={posts}
+          topics={MOCK_TOPICS}
+          onLike={handleLike}
+          onComment={handleComment}
+          onShare={handleShare}
+          onPostPress={handlePostPress}
+          onPost={handlePost}
+          onTopicPress={handleTopicPress}
+          onSymbolPress={handleSymbolPress}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

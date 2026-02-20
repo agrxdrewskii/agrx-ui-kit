@@ -108,13 +108,15 @@ export default function CuratedPortfoliosScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Curated Portfolios screen" accessibilityRole="none">
-      <CuratedPortfoliosScreenLayout
-        portfolios={MOCK_PORTFOLIOS}
-        onPortfolioPress={handlePortfolioPress}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Curated Portfolios">
+      <View style={styles.root} accessibilityLabel="Curated Portfolios screen" accessibilityRole="none">
+        <CuratedPortfoliosScreenLayout
+          portfolios={MOCK_PORTFOLIOS}
+          onPortfolioPress={handlePortfolioPress}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

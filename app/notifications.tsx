@@ -99,15 +99,17 @@ export default function NotificationsScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Notifications screen" accessibilityRole="none">
-      <NotificationCenterLayout
-        notifications={notifications}
-        onNotificationPress={handleNotificationPress}
-        onMarkAllRead={handleMarkAllRead}
-        onClearAll={handleClearAll}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Notifications">
+      <View style={styles.root} accessibilityLabel="Notifications screen" accessibilityRole="none">
+        <NotificationCenterLayout
+          notifications={notifications}
+          onNotificationPress={handleNotificationPress}
+          onMarkAllRead={handleMarkAllRead}
+          onClearAll={handleClearAll}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

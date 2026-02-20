@@ -77,20 +77,22 @@ export default function DemoScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Demo Mode screen" accessibilityRole="none">
-      <DemoModeScreenLayout
-        balance={BALANCE}
-        dailyPnl={DAILY_PNL}
-        totalPnl={TOTAL_PNL}
-        chartData={chartData}
-        competition={COMPETITION}
-        leaderboardEntries={LEADERBOARD_ENTRIES}
-        onReset={handleReset}
-        onJoinCompetition={handleJoinCompetition}
-        onGoLive={handleGoLive}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Demo">
+      <View style={styles.root} accessibilityLabel="Demo Mode screen" accessibilityRole="none">
+        <DemoModeScreenLayout
+          balance={BALANCE}
+          dailyPnl={DAILY_PNL}
+          totalPnl={TOTAL_PNL}
+          chartData={chartData}
+          competition={COMPETITION}
+          leaderboardEntries={LEADERBOARD_ENTRIES}
+          onReset={handleReset}
+          onJoinCompetition={handleJoinCompetition}
+          onGoLive={handleGoLive}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

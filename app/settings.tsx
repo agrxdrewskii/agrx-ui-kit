@@ -84,61 +84,63 @@ export default function SettingsScreen() {
   );
 
   return (
-    <View style={styles.root} accessibilityLabel="Settings screen" accessibilityRole="none">
-    <SettingsScreenLayout
-      onBack={handleBack}
-      onLogout={handleLogout}
-      user={{ name: 'Andreas', email: 'andreas@agrx.app' }}
-      preferencesSection={
-        <View style={styles.section}>
-          {/* Theme Selector */}
-          <View style={styles.sectionBlock}>
-            <Text variant="headline" style={styles.sectionLabel}>Appearance</Text>
-            <ThemeSelector value={themeName} onValueChange={handleThemeChange} />
-          </View>
-
-          {/* Mode Toggle */}
-          <View style={styles.sectionBlock}>
-            <Text variant="headline" style={styles.sectionLabel}>Trading Mode</Text>
-            <GlassCard>
-              <View style={styles.modeRow}>
-                <View style={styles.modeInfo}>
-                  <Text variant="body" style={styles.modeTitle}>
-                    {isAdvanced ? 'Advanced' : 'Simple'}
-                  </Text>
-                  <Text variant="caption1" style={styles.modeDesc}>
-                    {isAdvanced
-                      ? 'Professional tools and full terminology'
-                      : 'Plain language for beginners'}
-                  </Text>
+    <TabErrorBoundary tabName="Settings">
+      <View style={styles.root} accessibilityLabel="Settings screen" accessibilityRole="none">
+      <SettingsScreenLayout
+        onBack={handleBack}
+        onLogout={handleLogout}
+        user={{ name: 'Andreas', email: 'andreas@agrx.app' }}
+        preferencesSection={
+          <View style={styles.section}>
+            {/* Theme Selector */}
+            <View style={styles.sectionBlock}>
+              <Text variant="headline" style={styles.sectionLabel}>Appearance</Text>
+              <ThemeSelector value={themeName} onValueChange={handleThemeChange} />
+            </View>
+  
+            {/* Mode Toggle */}
+            <View style={styles.sectionBlock}>
+              <Text variant="headline" style={styles.sectionLabel}>Trading Mode</Text>
+              <GlassCard>
+                <View style={styles.modeRow}>
+                  <View style={styles.modeInfo}>
+                    <Text variant="body" style={styles.modeTitle}>
+                      {isAdvanced ? 'Advanced' : 'Simple'}
+                    </Text>
+                    <Text variant="caption1" style={styles.modeDesc}>
+                      {isAdvanced
+                        ? 'Professional tools and full terminology'
+                        : 'Plain language for beginners'}
+                    </Text>
+                  </View>
+                  <Switch
+                    value={isAdvanced}
+                    onValueChange={(v) => setMode(v ? 'advanced' : 'simple')}
+                  />
                 </View>
-                <Switch
-                  value={isAdvanced}
-                  onValueChange={(v) => setMode(v ? 'advanced' : 'simple')}
-                />
-              </View>
-            </GlassCard>
+              </GlassCard>
+            </View>
+  
+            {/* Quick Links */}
+            <View style={styles.sectionBlock}>
+              <Text variant="headline" style={styles.sectionLabel}>More</Text>
+              <GlassCard noPadding>
+                <View style={styles.linkList}>
+                  <SettingsRow icon="notifications-outline" label="Notifications" onPress={handleNotificationsPress} />
+                  <View style={styles.linkSep} />
+                  <SettingsRow icon="shield-checkmark-outline" label="Responsible Trading" onPress={handleResponsiblePress} />
+                  <View style={styles.linkSep} />
+                  <SettingsRow icon="gift-outline" label="Referral Program" onPress={handleReferralPress} />
+                  <View style={styles.linkSep} />
+                  <SettingsRow icon="code-outline" label="API & Integrations" onPress={handleApiPress} />
+                </View>
+              </GlassCard>
+            </View>
           </View>
-
-          {/* Quick Links */}
-          <View style={styles.sectionBlock}>
-            <Text variant="headline" style={styles.sectionLabel}>More</Text>
-            <GlassCard noPadding>
-              <View style={styles.linkList}>
-                <SettingsRow icon="notifications-outline" label="Notifications" onPress={handleNotificationsPress} />
-                <View style={styles.linkSep} />
-                <SettingsRow icon="shield-checkmark-outline" label="Responsible Trading" onPress={handleResponsiblePress} />
-                <View style={styles.linkSep} />
-                <SettingsRow icon="gift-outline" label="Referral Program" onPress={handleReferralPress} />
-                <View style={styles.linkSep} />
-                <SettingsRow icon="code-outline" label="API & Integrations" onPress={handleApiPress} />
-              </View>
-            </GlassCard>
-          </View>
-        </View>
-      }
-    />
-    </View>
+        }
+      />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

@@ -122,13 +122,15 @@ export default function StrategyTemplatesScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Strategy Templates screen" accessibilityRole="none">
-      <TemplateLibraryLayout
-        templates={MOCK_TEMPLATES}
-        onSelectTemplate={handleSelectTemplate}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Strategy Templates">
+      <View style={styles.root} accessibilityLabel="Strategy Templates screen" accessibilityRole="none">
+        <TemplateLibraryLayout
+          templates={MOCK_TEMPLATES}
+          onSelectTemplate={handleSelectTemplate}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

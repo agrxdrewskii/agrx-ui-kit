@@ -37,14 +37,16 @@ export default function ResearchScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Research screen" accessibilityRole="none">
-      <ResearchCenterLayout
-        screenerResults={results}
-        onApplyScreener={handleApplyScreener}
-        onStockPress={handleStockPress}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Research">
+      <View style={styles.root} accessibilityLabel="Research screen" accessibilityRole="none">
+        <ResearchCenterLayout
+          screenerResults={results}
+          onApplyScreener={handleApplyScreener}
+          onStockPress={handleStockPress}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

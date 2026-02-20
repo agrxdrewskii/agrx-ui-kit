@@ -114,17 +114,19 @@ export default function EventsScreen() {
   }, []);
 
   return (
-    <View style={styles.root} accessibilityLabel="Events screen" accessibilityRole="none">
-      <LiveEventsScreenLayout
-        events={MOCK_EVENTS}
-        activeBanner={banner}
-        poll={MOCK_POLL}
-        onEventPress={handleEventPress}
-        onVote={handleVote}
-        onDismissBanner={handleDismissBanner}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Events">
+      <View style={styles.root} accessibilityLabel="Events screen" accessibilityRole="none">
+        <LiveEventsScreenLayout
+          events={MOCK_EVENTS}
+          activeBanner={banner}
+          poll={MOCK_POLL}
+          onEventPress={handleEventPress}
+          onVote={handleVote}
+          onDismissBanner={handleDismissBanner}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

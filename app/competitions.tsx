@@ -125,20 +125,22 @@ export default function CompetitionsScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Competitions screen" accessibilityRole="none">
-      <CompetitionsListLayout
-        competitions={MOCK_COMPETITIONS}
-        onCompetitionPress={handleCompetitionPress}
-        onJoin={handleJoin}
-        onCreateLeague={handleCreateLeague}
-        onBack={handleBack}
-      />
-      <CreateLeagueSheet
-        visible={sheetVisible}
-        onClose={handleCloseSheet}
-        onCreate={handleCreateLeagueSubmit}
-      />
-    </View>
+    <TabErrorBoundary tabName="Competitions">
+      <View style={styles.root} accessibilityLabel="Competitions screen" accessibilityRole="none">
+        <CompetitionsListLayout
+          competitions={MOCK_COMPETITIONS}
+          onCompetitionPress={handleCompetitionPress}
+          onJoin={handleJoin}
+          onCreateLeague={handleCreateLeague}
+          onBack={handleBack}
+        />
+        <CreateLeagueSheet
+          visible={sheetVisible}
+          onClose={handleCloseSheet}
+          onCreate={handleCreateLeagueSubmit}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

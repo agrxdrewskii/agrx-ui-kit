@@ -69,53 +69,55 @@ export default function RegisterTermsScreen() {
   }, [reset, router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Accept Terms screen" accessibilityRole="none">
-      <SingleFieldLayout
-        title="Create Your Account"
-        subtitle="Review and agree"
-        currentStep={currentStep}
-        totalSteps={totalSteps}
-        onBack={handleBack}
-        onNext={handleNext}
-        canGoNext={canGoNext && !isLoading}
-        onNextLabel={isLoading ? 'Creating...' : 'Complete Registration'}
-      >
-        <View style={styles.container}>
-          {/* Terms Agreement */}
-          <View style={styles.checkboxRow}>
-            <Checkbox checked={agreedToTerms} onCheckedChange={setAgreedToTerms} />
-            <View style={styles.termsText}>
-              <Text variant="caption1">I agree to the </Text>
-              <Text variant="caption1" style={styles.link}>
-                Terms of Service
-              </Text>
-              <Text variant="caption1"> and </Text>
-              <Text variant="caption1" style={styles.link}>
-                Privacy Policy
-              </Text>
+    <TabErrorBoundary tabName="Register Terms">
+      <View style={styles.root} accessibilityLabel="Accept Terms screen" accessibilityRole="none">
+        <SingleFieldLayout
+          title="Create Your Account"
+          subtitle="Review and agree"
+          currentStep={currentStep}
+          totalSteps={totalSteps}
+          onBack={handleBack}
+          onNext={handleNext}
+          canGoNext={canGoNext && !isLoading}
+          onNextLabel={isLoading ? 'Creating...' : 'Complete Registration'}
+        >
+          <View style={styles.container}>
+            {/* Terms Agreement */}
+            <View style={styles.checkboxRow}>
+              <Checkbox checked={agreedToTerms} onCheckedChange={setAgreedToTerms} />
+              <View style={styles.termsText}>
+                <Text variant="caption1">I agree to the </Text>
+                <Text variant="caption1" style={styles.link}>
+                  Terms of Service
+                </Text>
+                <Text variant="caption1"> and </Text>
+                <Text variant="caption1" style={styles.link}>
+                  Privacy Policy
+                </Text>
+              </View>
+            </View>
+  
+            {/* Newsletter Subscription */}
+            <View style={styles.checkboxRow}>
+              <Checkbox
+                checked={subscribedToNewsletter}
+                onCheckedChange={setSubscribedToNewsletter}
+              />
+              <Text variant="body">Subscribe to trading insights</Text>
             </View>
           </View>
-
-          {/* Newsletter Subscription */}
-          <View style={styles.checkboxRow}>
-            <Checkbox
-              checked={subscribedToNewsletter}
-              onCheckedChange={setSubscribedToNewsletter}
+  
+          {showDialog && (
+            <ConfirmationDialog
+              title="Registration Successful"
+              message="Welcome to AGRX! Your account has been created."
+              confirmText="Continue"
+              onConfirm={handleDialogClose}
             />
-            <Text variant="body">Subscribe to trading insights</Text>
-          </View>
-        </View>
-
-        {showDialog && (
-          <ConfirmationDialog
-            title="Registration Successful"
-            message="Welcome to AGRX! Your account has been created."
-            confirmText="Continue"
-            onConfirm={handleDialogClose}
-          />
-        )}
-      </SingleFieldLayout>
-    </View>
+          )}
+        </SingleFieldLayout>
+      </View>
+    </TabErrorBoundary>
   );
 }
 

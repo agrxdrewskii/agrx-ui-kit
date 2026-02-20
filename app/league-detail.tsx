@@ -66,16 +66,18 @@ export default function LeagueDetailScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="League Detail screen" accessibilityRole="none">
-      <LeagueDetailLayout
-        league={LEAGUE}
-        members={MEMBERS}
-        inviteCode={INVITE_CODE}
-        onBack={handleBack}
-        onInvite={handleInvite}
-        onLeave={handleLeave}
-      />
-    </View>
+    <TabErrorBoundary tabName="League Detail">
+      <View style={styles.root} accessibilityLabel="League Detail screen" accessibilityRole="none">
+        <LeagueDetailLayout
+          league={LEAGUE}
+          members={MEMBERS}
+          inviteCode={INVITE_CODE}
+          onBack={handleBack}
+          onInvite={handleInvite}
+          onLeave={handleLeave}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

@@ -80,15 +80,17 @@ export default function LearnScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Learn screen" accessibilityRole="none">
-      <LearnAndEarnHubLayout
-        modules={MOCK_MODULES}
-        totalCreditsEarned={TOTAL_EARNED}
-        modulesCompleted={MODULES_COMPLETED}
-        onModulePress={handleModulePress}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Learn">
+      <View style={styles.root} accessibilityLabel="Learn screen" accessibilityRole="none">
+        <LearnAndEarnHubLayout
+          modules={MOCK_MODULES}
+          totalCreditsEarned={TOTAL_EARNED}
+          modulesCompleted={MODULES_COMPLETED}
+          onModulePress={handleModulePress}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

@@ -35,29 +35,31 @@ export default function RegisterConfirmPasswordScreen() {
   }, [previousStep, router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Confirm Password screen" accessibilityRole="none">
-    <SingleFieldLayout
-      title="Create Your Account"
-      subtitle="Confirm your password"
-      currentStep={currentStep}
-      totalSteps={totalSteps}
-      onBack={handleBack}
-      onNext={handleNext}
-      canGoNext={canGoNext}
-    >
-      <View>
-        <FormField
-          label="Confirm Password"
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-          placeholder="Enter password again"
-          secureTextEntry
-          required
-          error={confirmPassword.length > 0 && confirmPassword !== password}
-        />
+    <TabErrorBoundary tabName="Register Confirm Password">
+      <View style={styles.root} accessibilityLabel="Confirm Password screen" accessibilityRole="none">
+      <SingleFieldLayout
+        title="Create Your Account"
+        subtitle="Confirm your password"
+        currentStep={currentStep}
+        totalSteps={totalSteps}
+        onBack={handleBack}
+        onNext={handleNext}
+        canGoNext={canGoNext}
+      >
+        <View>
+          <FormField
+            label="Confirm Password"
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
+            placeholder="Enter password again"
+            secureTextEntry
+            required
+            error={confirmPassword.length > 0 && confirmPassword !== password}
+          />
+        </View>
+      </SingleFieldLayout>
       </View>
-    </SingleFieldLayout>
-    </View>
+    </TabErrorBoundary>
   );
 }
 

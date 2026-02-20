@@ -128,19 +128,21 @@ export default function MarketDataScreen() {
   }, [router, stock.symbol]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Market Data screen" accessibilityRole="none">
-      <MarketDataScreenLayout
-        symbol={stock.symbol}
-        name={stock.name}
-        currentPrice={stock.price}
-        change={stock.change}
-        changePercent={stock.changePercent}
-        chartData={chartData}
-        metrics={stock.metrics}
-        onBack={handleBack}
-        onTrade={handleTrade}
-      />
-    </View>
+    <TabErrorBoundary tabName="Market Data">
+      <View style={styles.root} accessibilityLabel="Market Data screen" accessibilityRole="none">
+        <MarketDataScreenLayout
+          symbol={stock.symbol}
+          name={stock.name}
+          currentPrice={stock.price}
+          change={stock.change}
+          changePercent={stock.changePercent}
+          chartData={chartData}
+          metrics={stock.metrics}
+          onBack={handleBack}
+          onTrade={handleTrade}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

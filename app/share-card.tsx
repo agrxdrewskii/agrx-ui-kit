@@ -40,15 +40,17 @@ export default function ShareCardScreen() {
   }, [router]);
 
   return (
-    <View style={styles.container} accessibilityLabel="Share Card screen" accessibilityRole="none">
-      <ShareCardPreviewScreen data={MOCK_DATA} onShare={handleShare} onBack={handleBack} />
-
-      <ShareSuccessModal
-        visible={successModalVisible}
-        platform={selectedPlatform}
-        onDone={handleDone}
-      />
-    </View>
+    <TabErrorBoundary tabName="Share Card">
+      <View style={styles.container} accessibilityLabel="Share Card screen" accessibilityRole="none">
+        <ShareCardPreviewScreen data={MOCK_DATA} onShare={handleShare} onBack={handleBack} />
+  
+        <ShareSuccessModal
+          visible={successModalVisible}
+          platform={selectedPlatform}
+          onDone={handleDone}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

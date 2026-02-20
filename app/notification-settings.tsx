@@ -35,13 +35,15 @@ export default function NotificationSettingsScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Notification Settings screen" accessibilityRole="none">
-      <NotificationSettingsLayout
-        settings={settings}
-        onToggle={handleToggle}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Notification Settings">
+      <View style={styles.root} accessibilityLabel="Notification Settings screen" accessibilityRole="none">
+        <NotificationSettingsLayout
+          settings={settings}
+          onToggle={handleToggle}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

@@ -89,28 +89,30 @@ export default function LeaderProfileScreen() {
   }, []);
 
   return (
-    <View style={styles.root} accessibilityLabel="Leader Profile screen" accessibilityRole="none">
-      <LeaderProfileLayout
-        leader={LEADER}
-        chartData={chartData}
-        holdings={HOLDINGS}
-        onCopy={handleCopy}
-        onBack={handleBack}
-      />
-
-      {showConfirmation && (
-        <CopyTraderConfirmationLayout
+    <TabErrorBoundary tabName="Leader Profile">
+      <View style={styles.root} accessibilityLabel="Leader Profile screen" accessibilityRole="none">
+        <LeaderProfileLayout
           leader={LEADER}
-          allocation={allocation}
-          stopLoss={stopLoss}
-          maxAllocation={10000}
-          onAllocationChange={handleAllocationChange}
-          onStopLossChange={handleStopLossChange}
-          onConfirm={handleConfirm}
-          onCancel={handleCancel}
+          chartData={chartData}
+          holdings={HOLDINGS}
+          onCopy={handleCopy}
+          onBack={handleBack}
         />
-      )}
-    </View>
+  
+        {showConfirmation && (
+          <CopyTraderConfirmationLayout
+            leader={LEADER}
+            allocation={allocation}
+            stopLoss={stopLoss}
+            maxAllocation={10000}
+            onAllocationChange={handleAllocationChange}
+            onStopLossChange={handleStopLossChange}
+            onConfirm={handleConfirm}
+            onCancel={handleCancel}
+          />
+        )}
+      </View>
+    </TabErrorBoundary>
   );
 }
 

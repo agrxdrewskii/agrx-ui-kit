@@ -69,51 +69,53 @@ export default function GamificationScreen() {
   }, []);
 
   return (
-    <ScrollView
-      style={styles.root}
-      contentContainerStyle={[
-        styles.content,
-        { paddingTop: insets.top + theme.spacing.p4, paddingBottom: insets.bottom + theme.spacing.p6 },
-      ]}
-      showsVerticalScrollIndicator={false}
-      accessibilityLabel="Gamification screen"
-      accessibilityRole="none"
-    >
-      {/* Header */}
-      <View style={styles.header}>
-        <Pressable
-          onPress={handleBack}
-          style={styles.backButton}
-          accessibilityLabel="Go back"
-          accessibilityRole="button"
-        >
-          <Ionicons name="chevron-back" size={24} color={theme.colors.label} />
-        </Pressable>
-        <Text variant="headline" style={styles.headerTitle}>Gamification</Text>
-        <View style={styles.backPlaceholder} />
-      </View>
-
-      {/* Gamification stats */}
-      <ProfileGamificationSection
-        level={12}
-        currentXP={4250}
-        nextLevelXP={5000}
-        totalXP={52250}
-        streak={14}
-        bestStreak={21}
-        achievements={ACHIEVEMENTS}
-        dailyChallenge={DAILY_CHALLENGE}
-        onClaimChallenge={handleClaimChallenge}
-      />
-
-      {/* Leaderboard */}
-      <View style={styles.leaderboardWrapper}>
-        <LeaderboardScreenLayout
-          entries={LEADERBOARD_ENTRIES}
-          currentUserEntry={{ rank: 4, score: 28.4 }}
+    <TabErrorBoundary tabName="Gamification">
+      <ScrollView
+        style={styles.root}
+        contentContainerStyle={[
+          styles.content,
+          { paddingTop: insets.top + theme.spacing.p4, paddingBottom: insets.bottom + theme.spacing.p6 },
+        ]}
+        showsVerticalScrollIndicator={false}
+        accessibilityLabel="Gamification screen"
+        accessibilityRole="none"
+      >
+        {/* Header */}
+        <View style={styles.header}>
+          <Pressable
+            onPress={handleBack}
+            style={styles.backButton}
+            accessibilityLabel="Go back"
+            accessibilityRole="button"
+          >
+            <Ionicons name="chevron-back" size={24} color={theme.colors.label} />
+          </Pressable>
+          <Text variant="headline" style={styles.headerTitle}>Gamification</Text>
+          <View style={styles.backPlaceholder} />
+        </View>
+  
+        {/* Gamification stats */}
+        <ProfileGamificationSection
+          level={12}
+          currentXP={4250}
+          nextLevelXP={5000}
+          totalXP={52250}
+          streak={14}
+          bestStreak={21}
+          achievements={ACHIEVEMENTS}
+          dailyChallenge={DAILY_CHALLENGE}
+          onClaimChallenge={handleClaimChallenge}
         />
-      </View>
-    </ScrollView>
+  
+        {/* Leaderboard */}
+        <View style={styles.leaderboardWrapper}>
+          <LeaderboardScreenLayout
+            entries={LEADERBOARD_ENTRIES}
+            currentUserEntry={{ rank: 4, score: 28.4 }}
+          />
+        </View>
+      </ScrollView>
+    </TabErrorBoundary>
   );
 }
 

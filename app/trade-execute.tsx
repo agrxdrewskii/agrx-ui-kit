@@ -22,18 +22,20 @@ export default function TradeExecuteScreen(): React.JSX.Element {
   }, [router]);
 
   return (
-    <View style={styles.container} accessibilityLabel="Trade Execution screen" accessibilityRole="none">
-      <View style={[styles.header, { paddingTop: insets.top }]}>
-        <IconButton
-          name="chevron-back"
-          onPress={handleBack}
-          accessibilityLabel="Go back"
-          size={28}
-          variant="ghost"
-        />
+    <TabErrorBoundary tabName="Trade Execute">
+      <View style={styles.container} accessibilityLabel="Trade Execution screen" accessibilityRole="none">
+        <View style={[styles.header, { paddingTop: insets.top }]}>
+          <IconButton
+            name="chevron-back"
+            onPress={handleBack}
+            accessibilityLabel="Go back"
+            size={28}
+            variant="ghost"
+          />
+        </View>
+        <TradingInterface />
       </View>
-      <TradingInterface />
-    </View>
+    </TabErrorBoundary>
   );
 }
 

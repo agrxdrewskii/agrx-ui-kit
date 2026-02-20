@@ -78,13 +78,15 @@ export default function CopyTradingScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Copy Trading screen" accessibilityRole="none">
-      <CopyTradingLeaderboardLayout
-        leaders={MOCK_LEADERS}
-        onLeaderPress={handleLeaderPress}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Copy Trading">
+      <View style={styles.root} accessibilityLabel="Copy Trading screen" accessibilityRole="none">
+        <CopyTradingLeaderboardLayout
+          leaders={MOCK_LEADERS}
+          onLeaderPress={handleLeaderPress}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

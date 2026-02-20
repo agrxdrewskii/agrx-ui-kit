@@ -124,33 +124,35 @@ export default function ApiSettingsScreen() {
   }, []);
 
   return (
-    <View style={styles.root} accessibilityLabel="API Settings screen" accessibilityRole="none">
-      <ApiSettingsLayout
-        keys={keys}
-        webhook={webhook}
-        endpoints={MOCK_ENDPOINTS}
-        usageStats={{ requests24h: 1245, rateLimit: 10000, rateLimitUsed: 1245 }}
-        onRevokeKey={handleRequestRevoke}
-        onGenerateKey={handleOpenGenerate}
-        onSaveWebhook={handleSaveWebhook}
-        onTestWebhook={handleTestWebhook}
-        onToggleWebhook={handleToggleWebhook}
-        onBack={handleBack}
-      />
-
-      <GenerateApiKeyForm
-        visible={showGenerate}
-        onClose={handleCloseGenerate}
-        onGenerate={handleGenerate}
-      />
-
-      <RevokeApiKeyConfirmation
-        visible={!!revokeTarget}
-        apiKey={revokeTarget}
-        onConfirm={handleConfirmRevoke}
-        onCancel={handleCancelRevoke}
-      />
-    </View>
+    <TabErrorBoundary tabName="Api Settings">
+      <View style={styles.root} accessibilityLabel="API Settings screen" accessibilityRole="none">
+        <ApiSettingsLayout
+          keys={keys}
+          webhook={webhook}
+          endpoints={MOCK_ENDPOINTS}
+          usageStats={{ requests24h: 1245, rateLimit: 10000, rateLimitUsed: 1245 }}
+          onRevokeKey={handleRequestRevoke}
+          onGenerateKey={handleOpenGenerate}
+          onSaveWebhook={handleSaveWebhook}
+          onTestWebhook={handleTestWebhook}
+          onToggleWebhook={handleToggleWebhook}
+          onBack={handleBack}
+        />
+  
+        <GenerateApiKeyForm
+          visible={showGenerate}
+          onClose={handleCloseGenerate}
+          onGenerate={handleGenerate}
+        />
+  
+        <RevokeApiKeyConfirmation
+          visible={!!revokeTarget}
+          apiKey={revokeTarget}
+          onConfirm={handleConfirmRevoke}
+          onCancel={handleCancelRevoke}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

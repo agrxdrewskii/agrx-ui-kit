@@ -110,21 +110,23 @@ export default function TradingLadderScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Trading Ladder screen" accessibilityRole="none">
-    <TradingLadderLayout
-      symbol="FTSE25"
-      levels={levels}
-      workingOrders={workingOrders}
-      quantity={quantity}
-      onQuantityChange={handleQuantityChange}
-      onBidPress={handleBidPress}
-      onAskPress={handleAskPress}
-      onCancelOrder={handleCancelOrder}
-      onCancelAll={handleCancelAll}
-      onFlatten={handleFlatten}
-      onBack={handleBack}
-    />
-    </View>
+    <TabErrorBoundary tabName="Trading Ladder">
+      <View style={styles.root} accessibilityLabel="Trading Ladder screen" accessibilityRole="none">
+      <TradingLadderLayout
+        symbol="FTSE25"
+        levels={levels}
+        workingOrders={workingOrders}
+        quantity={quantity}
+        onQuantityChange={handleQuantityChange}
+        onBidPress={handleBidPress}
+        onAskPress={handleAskPress}
+        onCancelOrder={handleCancelOrder}
+        onCancelAll={handleCancelAll}
+        onFlatten={handleFlatten}
+        onBack={handleBack}
+      />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

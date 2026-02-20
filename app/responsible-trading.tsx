@@ -80,22 +80,24 @@ export default function ResponsibleTradingScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Responsible Trading screen" accessibilityRole="none">
-    <ResponsibleTradingSettingsLayout
-      limits={limits}
-      diversificationScore={68}
-      riskLevel="medium"
-      topHoldingPercent={28}
-      assetClasses={4}
-      nudges={nudges}
-      onLimitChange={handleLimitChange}
-      onToggle={handleToggle}
-      onTakeBreak={handleTakeBreak}
-      onDismissNudge={handleDismissNudge}
-      onLearnMore={handleLearnMore}
-      onBack={handleBack}
-    />
-    </View>
+    <TabErrorBoundary tabName="Responsible Trading">
+      <View style={styles.root} accessibilityLabel="Responsible Trading screen" accessibilityRole="none">
+      <ResponsibleTradingSettingsLayout
+        limits={limits}
+        diversificationScore={68}
+        riskLevel="medium"
+        topHoldingPercent={28}
+        assetClasses={4}
+        nudges={nudges}
+        onLimitChange={handleLimitChange}
+        onToggle={handleToggle}
+        onTakeBreak={handleTakeBreak}
+        onDismissNudge={handleDismissNudge}
+        onLearnMore={handleLearnMore}
+        onBack={handleBack}
+      />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

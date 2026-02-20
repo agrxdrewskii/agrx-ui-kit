@@ -129,18 +129,20 @@ export default function FuturesScreen() {
   }, [selectedContract]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Futures screen" accessibilityRole="none">
-      <FuturesTabLayout
-        contracts={MOCK_CONTRACTS}
-        selectedContract={selectedContract!}
-        positions={MOCK_POSITIONS}
-        marginHealth={72}
-        onContractSelect={handleContractSelect}
-        onBuy={handleBuy}
-        onSell={handleSell}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Futures">
+      <View style={styles.root} accessibilityLabel="Futures screen" accessibilityRole="none">
+        <FuturesTabLayout
+          contracts={MOCK_CONTRACTS}
+          selectedContract={selectedContract!}
+          positions={MOCK_POSITIONS}
+          marginHealth={72}
+          onContractSelect={handleContractSelect}
+          onBuy={handleBuy}
+          onSell={handleSell}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

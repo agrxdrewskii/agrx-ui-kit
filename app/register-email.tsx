@@ -28,26 +28,28 @@ export default function RegisterEmailScreen() {
   }, [canGoNext, nextStep, router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Register Email screen" accessibilityRole="none">
-    <SingleFieldLayout
-      title="Create Your Account"
-      subtitle="Let's start with your email"
-      currentStep={currentStep}
-      totalSteps={totalSteps}
-      onNext={handleNext}
-      canGoNext={canGoNext}
-    >
-      <View>
-        <FormField
-          label="Email Address"
-          value={email}
-          onChangeText={setEmail}
-          placeholder="your@email.com"
-          keyboardType="email-address"
-        />
+    <TabErrorBoundary tabName="Register Email">
+      <View style={styles.root} accessibilityLabel="Register Email screen" accessibilityRole="none">
+      <SingleFieldLayout
+        title="Create Your Account"
+        subtitle="Let's start with your email"
+        currentStep={currentStep}
+        totalSteps={totalSteps}
+        onNext={handleNext}
+        canGoNext={canGoNext}
+      >
+        <View>
+          <FormField
+            label="Email Address"
+            value={email}
+            onChangeText={setEmail}
+            placeholder="your@email.com"
+            keyboardType="email-address"
+          />
+        </View>
+      </SingleFieldLayout>
       </View>
-    </SingleFieldLayout>
-    </View>
+    </TabErrorBoundary>
   );
 }
 

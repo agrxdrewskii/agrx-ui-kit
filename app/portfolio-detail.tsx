@@ -88,23 +88,25 @@ export default function PortfolioDetailScreen() {
   );
 
   return (
-    <View style={styles.root} accessibilityLabel="Portfolio Detail screen" accessibilityRole="none">
-      <PortfolioDetailLayout
-        portfolio={BLUE_CHIPS_PORTFOLIO}
-        chartData={chartData}
-        onInvest={handleInvest}
-        onBack={handleBack}
-        onAssetPress={handleAssetPress}
-      />
-      <InvestmentInputSheetLayout
-        portfolioName={BLUE_CHIPS_PORTFOLIO.name}
-        minInvestment={BLUE_CHIPS_PORTFOLIO.minInvestment}
-        assets={BLUE_CHIPS_PORTFOLIO.assets}
-        visible={sheetVisible}
-        onClose={handleCloseSheet}
-        onInvest={handleConfirmInvest}
-      />
-    </View>
+    <TabErrorBoundary tabName="Portfolio Detail">
+      <View style={styles.root} accessibilityLabel="Portfolio Detail screen" accessibilityRole="none">
+        <PortfolioDetailLayout
+          portfolio={BLUE_CHIPS_PORTFOLIO}
+          chartData={chartData}
+          onInvest={handleInvest}
+          onBack={handleBack}
+          onAssetPress={handleAssetPress}
+        />
+        <InvestmentInputSheetLayout
+          portfolioName={BLUE_CHIPS_PORTFOLIO.name}
+          minInvestment={BLUE_CHIPS_PORTFOLIO.minInvestment}
+          assets={BLUE_CHIPS_PORTFOLIO.assets}
+          visible={sheetVisible}
+          onClose={handleCloseSheet}
+          onInvest={handleConfirmInvest}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

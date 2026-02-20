@@ -87,18 +87,20 @@ export default function OptionsScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Options screen" accessibilityRole="none">
-      <OptionsTabLayout
-        symbol={SYMBOL}
-        currentPrice={CURRENT_PRICE}
-        changePercent={CHANGE_PERCENT}
-        strikes={STRIKES}
-        calls={mockCalls}
-        puts={mockPuts}
-        expirations={EXPIRATIONS}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Options">
+      <View style={styles.root} accessibilityLabel="Options screen" accessibilityRole="none">
+        <OptionsTabLayout
+          symbol={SYMBOL}
+          currentPrice={CURRENT_PRICE}
+          changePercent={CHANGE_PERCENT}
+          strikes={STRIKES}
+          calls={mockCalls}
+          puts={mockPuts}
+          expirations={EXPIRATIONS}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

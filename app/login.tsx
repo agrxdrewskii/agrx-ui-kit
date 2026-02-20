@@ -33,10 +33,12 @@ export default function LoginScreen() {
   }, [router]);
 
   return (
-    <LoginScreenLayout
-      onLogin={handleLogin}
-      onForgotPassword={handleForgotPassword}
-      onRegister={handleRegister}
-    />
+    <TabErrorBoundary tabName="Login">
+      <LoginScreenLayout
+        onLogin={handleLogin}
+        onForgotPassword={handleForgotPassword}
+        onRegister={handleRegister}
+      />
+    </TabErrorBoundary>
   );
 }

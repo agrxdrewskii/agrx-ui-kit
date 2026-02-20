@@ -34,28 +34,30 @@ export default function RegisterPasswordScreen() {
   }, [previousStep, router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Register Password screen" accessibilityRole="none">
-    <SingleFieldLayout
-      title="Create Your Account"
-      subtitle="Choose a secure password"
-      currentStep={currentStep}
-      totalSteps={totalSteps}
-      onBack={handleBack}
-      onNext={handleNext}
-      canGoNext={canGoNext}
-    >
-      <View>
-        <FormField
-          label="Password"
-          value={password}
-          onChangeText={setPassword}
-          placeholder="Min. 8 characters"
-          secureTextEntry
-          required
-        />
+    <TabErrorBoundary tabName="Register Password">
+      <View style={styles.root} accessibilityLabel="Register Password screen" accessibilityRole="none">
+      <SingleFieldLayout
+        title="Create Your Account"
+        subtitle="Choose a secure password"
+        currentStep={currentStep}
+        totalSteps={totalSteps}
+        onBack={handleBack}
+        onNext={handleNext}
+        canGoNext={canGoNext}
+      >
+        <View>
+          <FormField
+            label="Password"
+            value={password}
+            onChangeText={setPassword}
+            placeholder="Min. 8 characters"
+            secureTextEntry
+            required
+          />
+        </View>
+      </SingleFieldLayout>
       </View>
-    </SingleFieldLayout>
-    </View>
+    </TabErrorBoundary>
   );
 }
 

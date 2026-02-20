@@ -75,14 +75,16 @@ export default function ReferralScreen() {
   }, []);
 
   return (
-    <View style={styles.root} accessibilityLabel="Referral screen" accessibilityRole="none">
-      <ReferralProgramScreenLayout
-        stats={MOCK_STATS}
-        entries={MOCK_ENTRIES}
-        onShare={handleShare}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Referral">
+      <View style={styles.root} accessibilityLabel="Referral screen" accessibilityRole="none">
+        <ReferralProgramScreenLayout
+          stats={MOCK_STATS}
+          entries={MOCK_ENTRIES}
+          onShare={handleShare}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 

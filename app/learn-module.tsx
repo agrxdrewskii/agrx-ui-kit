@@ -105,84 +105,86 @@ export default function LearnModuleScreen() {
   const progressPercent = Math.round(((currentStep + 1) / TOTAL_STEPS) * 100);
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]} accessibilityLabel="Learn Module screen" accessibilityRole="none">
-      {/* Header */}
-      <View style={styles.header}>
-        <IconButton
-          name="arrow-back"
-          onPress={handleBack}
-          accessibilityLabel="Go back"
-          variant="ghost"
-          size={24}
-        />
-        <View style={styles.headerCenter}>
-          <Text variant="headline" style={styles.headerTitle}>
-            {MODULE_NAME}
-          </Text>
-          <Text variant="caption2" style={styles.stepIndicator}>
-            {currentStep + 1} / {TOTAL_STEPS}
-          </Text>
+    <TabErrorBoundary tabName="Learn Module">
+      <View style={[styles.container, { paddingTop: insets.top }]} accessibilityLabel="Learn Module screen" accessibilityRole="none">
+        {/* Header */}
+        <View style={styles.header}>
+          <IconButton
+            name="arrow-back"
+            onPress={handleBack}
+            accessibilityLabel="Go back"
+            variant="ghost"
+            size={24}
+          />
+          <View style={styles.headerCenter}>
+            <Text variant="headline" style={styles.headerTitle}>
+              {MODULE_NAME}
+            </Text>
+            <Text variant="caption2" style={styles.stepIndicator}>
+              {currentStep + 1} / {TOTAL_STEPS}
+            </Text>
+          </View>
+          {/* Spacer keeps title centered by matching IconButton width */}
+          <View style={styles.headerSpacer} />
         </View>
-        {/* Spacer keeps title centered by matching IconButton width */}
-        <View style={styles.headerSpacer} />
-      </View>
-
-      {/* Progress bar */}
-      <View style={styles.progressWrapper}>
-        <ProgressBar
-          progress={progressPercent}
-          height={3}
-          accessibilityLabel={`Module progress: ${progressPercent}%`}
+  
+        {/* Progress bar */}
+        <View style={styles.progressWrapper}>
+          <ProgressBar
+            progress={progressPercent}
+            height={3}
+            accessibilityLabel={`Module progress: ${progressPercent}%`}
+          />
+        </View>
+  
+        {/* Content */}
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {isLessonPhase ? (
+            <GlassCard style={styles.lessonCard}>
+              <Text variant="title3" style={styles.lessonTitle}>
+                {LESSONS[currentStep]!.title}
+              </Text>
+              <Text variant="body" style={styles.lessonBody}>
+                {LESSONS[currentStep]!.body}
+              </Text>
+            </GlassCard>
+          ) : (
+            quizIndex >= 0 && quizIndex < QUIZ_QUESTIONS.length && (
+              <QuizQuestion
+                question={QUIZ_QUESTIONS[quizIndex]!}
+                onAnswer={handleQuizAnswer}
+                answered={quizAnswers[QUIZ_QUESTIONS[quizIndex]!.id] !== undefined}
+                selectedIndex={quizAnswers[QUIZ_QUESTIONS[quizIndex]!.id]}
+              />
+            )
+          )}
+  
+          <View style={styles.scrollSpacer} />
+        </ScrollView>
+  
+        {/* Bottom action */}
+        <View style={[styles.bottomBar, { paddingBottom: insets.bottom + theme.spacing.p4 }]}>
+          <Button
+            onPress={handleNext}
+            disabled={!canProceed}
+          >
+            {isLastStep && allQuizAnswered ? 'Complete' : 'Next'}
+          </Button>
+        </View>
+  
+        {/* Reward modal */}
+        <RewardConfirmation
+          visible={showReward}
+          reward={MODULE_REWARD}
+          moduleName={MODULE_NAME}
+          onContinue={handleContinue}
         />
       </View>
-
-      {/* Content */}
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        {isLessonPhase ? (
-          <GlassCard style={styles.lessonCard}>
-            <Text variant="title3" style={styles.lessonTitle}>
-              {LESSONS[currentStep]!.title}
-            </Text>
-            <Text variant="body" style={styles.lessonBody}>
-              {LESSONS[currentStep]!.body}
-            </Text>
-          </GlassCard>
-        ) : (
-          quizIndex >= 0 && quizIndex < QUIZ_QUESTIONS.length && (
-            <QuizQuestion
-              question={QUIZ_QUESTIONS[quizIndex]!}
-              onAnswer={handleQuizAnswer}
-              answered={quizAnswers[QUIZ_QUESTIONS[quizIndex]!.id] !== undefined}
-              selectedIndex={quizAnswers[QUIZ_QUESTIONS[quizIndex]!.id]}
-            />
-          )
-        )}
-
-        <View style={styles.scrollSpacer} />
-      </ScrollView>
-
-      {/* Bottom action */}
-      <View style={[styles.bottomBar, { paddingBottom: insets.bottom + theme.spacing.p4 }]}>
-        <Button
-          onPress={handleNext}
-          disabled={!canProceed}
-        >
-          {isLastStep && allQuizAnswered ? 'Complete' : 'Next'}
-        </Button>
-      </View>
-
-      {/* Reward modal */}
-      <RewardConfirmation
-        visible={showReward}
-        reward={MODULE_REWARD}
-        moduleName={MODULE_NAME}
-        onContinue={handleContinue}
-      />
-    </View>
+    </TabErrorBoundary>
   );
 }
 

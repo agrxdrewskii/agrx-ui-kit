@@ -39,16 +39,18 @@ export default function OnboardingScreen() {
   }, [accountType, updateUser, router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Onboarding screen" accessibilityRole="none">
-      <OnboardingScreenLayout
-        accountType={accountType}
-        onAccountTypeChange={setAccountType}
-        interfaceMode={interfaceMode}
-        onInterfaceModeChange={setInterfaceMode}
-        onComplete={handleComplete}
-        onBack={handleBack}
-      />
-    </View>
+    <TabErrorBoundary tabName="Onboarding">
+      <View style={styles.root} accessibilityLabel="Onboarding screen" accessibilityRole="none">
+        <OnboardingScreenLayout
+          accountType={accountType}
+          onAccountTypeChange={setAccountType}
+          interfaceMode={interfaceMode}
+          onInterfaceModeChange={setInterfaceMode}
+          onComplete={handleComplete}
+          onBack={handleBack}
+        />
+      </View>
+    </TabErrorBoundary>
   );
 }
 
