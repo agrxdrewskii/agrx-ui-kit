@@ -80,10 +80,11 @@ function QuantitySelectorComponent({
         {/* Decrement */}
         <Pressable
           onPress={handleDecrement}
-          accessibilityLabel="Decrease quantity"
-          accessibilityRole="button"
-          style={[styles.stepperButton, quantity <= 1 && styles.stepperDisabled]}
-          disabled={quantity <= 1}
+            accessibilityLabel="Decrease quantity"
+            accessibilityRole="button"
+            accessibilityState={{ disabled: quantity <= 1 }}
+            style={[styles.stepperButton, quantity <= 1 && styles.stepperDisabled]}
+            disabled={quantity <= 1}
         >
           <Ionicons name="remove" size={18} color={theme.colors.label} />
         </Pressable>
