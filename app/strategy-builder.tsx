@@ -8,8 +8,8 @@ import { useRouter } from 'expo-router';
 import {
   StrategyBuilderLayout,
 } from '@/components/layouts/StrategyBuilderLayout';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary';
 import type {
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
   StrategyLeg,
   BacktestResult,
 } from '@/components/layouts/StrategyBuilderLayout';
@@ -107,22 +107,24 @@ export default function StrategyBuilderScreen() {
   }, [router]);
 
   return (
-    <View style={styles.root} accessibilityLabel="Strategy Builder screen" accessibilityRole="none">
-    <StrategyBuilderLayout
-      legs={legs}
-      underlying="FTSE25"
-      currentPrice={1428.5}
-      netDebitCredit={netDebitCredit}
-      onAddLeg={handleAddLeg}
-      onUpdateLeg={handleUpdateLeg}
-      onRemoveLeg={handleRemoveLeg}
-      onExecute={handleExecute}
-      onBacktest={handleBacktest}
-      backtestResult={backtestResult}
-      onBack={handleBack}
-      onBrowseTemplates={handleBrowseTemplates}
-    />
-    </View>
+    <TabErrorBoundary tabName="Strategy Builder">
+      <View style={styles.root} accessibilityLabel="Strategy Builder screen" accessibilityRole="none">
+      <StrategyBuilderLayout
+        legs={legs}
+        underlying="FTSE25"
+        currentPrice={1428.5}
+        netDebitCredit={netDebitCredit}
+        onAddLeg={handleAddLeg}
+        onUpdateLeg={handleUpdateLeg}
+        onRemoveLeg={handleRemoveLeg}
+        onExecute={handleExecute}
+        onBacktest={handleBacktest}
+        backtestResult={backtestResult}
+        onBack={handleBack}
+        onBrowseTemplates={handleBrowseTemplates}
+      />
+      </View>
+    </TabErrorBoundary>
   );
 }
 
