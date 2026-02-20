@@ -192,8 +192,8 @@ const styles = StyleSheet.create((theme) => ({
     paddingVertical: theme.spacing.p1,
   },
   linkSep: {
-    height: 1,
-    backgroundColor: theme.colors.separator,
-    marginLeft: theme.spacing.p5 + theme.spacing.p3 + theme.spacing.p4,
-  },
+      height: StyleSheet.hairlineWidth,
+      backgroundColor: theme.colors.separator,
+      marginLeft: theme.spacing.p5 + theme.spacing.p3 + theme.spacing.p4,
+    },
 }));
