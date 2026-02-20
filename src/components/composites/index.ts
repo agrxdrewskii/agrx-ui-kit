@@ -6,8 +6,6 @@ export * from './FormField';
 export * from './LanguageSelector';
 export * from './ThemeSelector';
 export * from './SecurityOption';
-// ThemedButton removed (missing React import)
-// MarketStateIndicator removed (imports broken ColorPalette)
 export * from './CustomizationPanel';
 export * from './DividendCard';
 export * from './FuturesListItem';
