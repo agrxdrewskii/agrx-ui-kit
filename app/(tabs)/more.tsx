@@ -203,7 +203,7 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.label,
   },
   separator: {
-    height: 1,
+    height: StyleSheet.hairlineWidth,
     backgroundColor: theme.colors.separator,
     marginLeft: theme.spacing.p8 + theme.spacing.p3,
   },
