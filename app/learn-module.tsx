@@ -169,7 +169,6 @@ export default function LearnModuleScreen() {
         <Button
           onPress={handleNext}
           disabled={!canProceed}
-          accessibilityLabel={isLastStep && allQuizAnswered ? 'Complete module' : 'Next'}
         >
           {isLastStep && allQuizAnswered ? 'Complete' : 'Next'}
         </Button>
