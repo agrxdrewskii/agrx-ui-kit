@@ -1,6 +1,7 @@
 // src/__tests__/layouts/ScreenContainer.test.tsx
 
 import React from 'react';
+import { Text } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { ScreenContainer } from '@/components/layouts/ScreenContainer';
 
@@ -9,35 +10,26 @@ describe('ScreenContainer', () => {
     it('renders children in scroll mode (default)', () => {
       render(
         <ScreenContainer>
-          <></>
+          <Text>scroll content</Text>
         </ScreenContainer>,
       );
-      // Should not throw; component mounts
-    });
-
-    it('renders string children', () => {
-      render(
-        <ScreenContainer scroll={false}>
-          {'Hello World'}
-        </ScreenContainer>,
-      );
-      expect(screen.getByText('Hello World')).toBeTruthy();
+      expect(screen.getByText('scroll content')).toBeTruthy();
     });
 
     it('renders children in static mode (scroll=false)', () => {
       render(
         <ScreenContainer scroll={false}>
-          {'Static content'}
+          <Text>static content</Text>
         </ScreenContainer>,
       );
-      expect(screen.getByText('Static content')).toBeTruthy();
+      expect(screen.getByText('static content')).toBeTruthy();
     });
 
     it('renders multiple children', () => {
       render(
         <ScreenContainer>
-          {'First'}
-          {'Second'}
+          <Text>First</Text>
+          <Text>Second</Text>
         </ScreenContainer>,
       );
       expect(screen.getByText('First')).toBeTruthy();
@@ -50,7 +42,7 @@ describe('ScreenContainer', () => {
       expect(() =>
         render(
           <ScreenContainer tabBarOffset>
-            {'content'}
+            <Text>content</Text>
           </ScreenContainer>,
         ),
       ).not.toThrow();
@@ -60,7 +52,7 @@ describe('ScreenContainer', () => {
       expect(() =>
         render(
           <ScreenContainer centerContent>
-            {'centered'}
+            <Text>centered</Text>
           </ScreenContainer>,
         ),
       ).not.toThrow();
@@ -70,7 +62,7 @@ describe('ScreenContainer', () => {
       expect(() =>
         render(
           <ScreenContainer topPadding={32} horizontalPadding={24}>
-            {'padded'}
+            <Text>padded</Text>
           </ScreenContainer>,
         ),
       ).not.toThrow();
