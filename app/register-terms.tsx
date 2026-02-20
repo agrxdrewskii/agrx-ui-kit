@@ -68,7 +68,7 @@ export default function RegisterTermsScreen() {
   }, [reset, router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Accept Terms screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Accept Terms screen" accessibilityRole="none">
       <SingleFieldLayout
         title="Create Your Account"
         subtitle="Review and agree"
