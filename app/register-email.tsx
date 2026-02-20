@@ -1,7 +1,7 @@
 // app/register-email.tsx
 // Registration Step 1: Email
 
-import { useCallback } from 'react';
+import React, { useCallback } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { FormField } from '@/components/composites';
