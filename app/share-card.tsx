@@ -54,6 +54,5 @@ export default function ShareCardScreen() {
 const styles = StyleSheet.create((_theme) => ({
   container: {
     flex: 1,
-    backgroundColor: 'transparent',
   },
 }));
