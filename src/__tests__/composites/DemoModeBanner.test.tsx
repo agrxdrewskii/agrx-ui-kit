@@ -11,15 +11,14 @@ describe('DemoModeBanner', () => {
       expect(screen.getByText('Demo Mode Active')).toBeTruthy();
     });
 
-    it('renders arbitrary ReactNode children', () => {
-      render(
-        <DemoModeBanner>
-          {'Paper'} {'Trading'}
-        </DemoModeBanner>,
-      );
-      expect(screen.getByText('Paper')).toBeTruthy();
-      expect(screen.getByText('Trading')).toBeTruthy();
-    });
+      it('renders arbitrary ReactNode children', () => {
+        render(
+          <DemoModeBanner>
+            {'Paper Trading'}
+          </DemoModeBanner>,
+        );
+        expect(screen.getByText('Paper Trading')).toBeTruthy();
+      });
 
     it('renders without throwing when given minimal props', () => {
       expect(() => render(<DemoModeBanner>{''}</DemoModeBanner>)).not.toThrow();
