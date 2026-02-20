@@ -3,13 +3,13 @@
 
 import React, { useCallback } from 'react';
 import { Alert, View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { ReferralProgramScreenLayout } from '@/components/layouts/ReferralProgramScreenLayout';
 import type { ReferralStats } from '@/components/composites/ReferralCodeDisplay';
 import type { ReferralEntry } from '@/components/composites/ReferralHistoryList';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 
@@ -92,4 +92,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

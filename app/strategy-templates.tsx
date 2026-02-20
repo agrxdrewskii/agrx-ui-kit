@@ -3,13 +3,13 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import {
   TemplateLibraryLayout,
 } from '@/components/layouts/TemplateLibraryLayout';
 import type { StrategyTemplate } from '@/components/composites/StrategyTemplateCard';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 
@@ -138,4 +138,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

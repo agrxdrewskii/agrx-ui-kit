@@ -9,7 +9,7 @@ import { ShareCardPreviewScreen } from '@/components/layouts/ShareCardPreviewScr
 import { ShareSuccessModal } from '@/components/layouts/ShareSuccessModal';
 import type { ShareCardData } from '@/components/composites/ShareCard';
 import type { SharePlatform } from '@/components/composites/ShareSheet';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 const MOCK_DATA: ShareCardData = {
   type: 'trade',
@@ -43,7 +43,7 @@ export default function ShareCardScreen() {
     <TabErrorBoundary tabName="Share Card">
       <View style={styles.container} accessibilityLabel="Share Card screen" accessibilityRole="none">
         <ShareCardPreviewScreen data={MOCK_DATA} onShare={handleShare} onBack={handleBack} />
-  
+
         <ShareSuccessModal
           visible={successModalVisible}
           platform={selectedPlatform}

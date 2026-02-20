@@ -3,7 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { ApiSettingsLayout } from '@/components/layouts/ApiSettingsLayout';
 import { GenerateApiKeyForm } from '@/components/composites/GenerateApiKeyForm';
@@ -11,7 +11,7 @@ import { RevokeApiKeyConfirmation } from '@/components/composites/RevokeApiKeyCo
 import type { ApiKey, ApiPermission } from '@/components/composites/ApiKeyRow';
 import type { WebhookConfig } from '@/components/composites/WebhookConfigCard';
 import type { ApiEndpoint } from '@/components/composites/ApiDocsPreview';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock data ───────────────────────────────────────────────────────
 
@@ -138,13 +138,13 @@ export default function ApiSettingsScreen() {
           onToggleWebhook={handleToggleWebhook}
           onBack={handleBack}
         />
-  
+
         <GenerateApiKeyForm
           visible={showGenerate}
           onClose={handleCloseGenerate}
           onGenerate={handleGenerate}
         />
-  
+
         <RevokeApiKeyConfirmation
           visible={!!revokeTarget}
           apiKey={revokeTarget}
@@ -160,4 +160,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

@@ -3,12 +3,12 @@
 
 import React, { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { CommunityFeedLayout } from '@/components/layouts/CommunityFeedLayout';
 import type { CommunityPost } from '@/components/composites/PostCard';
 import type { TrendingTopic } from '@/components/composites/TrendingTopicsList';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 
@@ -145,4 +145,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

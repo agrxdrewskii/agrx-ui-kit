@@ -3,11 +3,11 @@
 
 import React, { useCallback, useMemo } from 'react';
 import { Alert, View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { DemoModeScreenLayout } from '@/components/layouts/DemoModeScreenLayout';
 import type { LeaderboardEntry } from '@/components/composites/CompetitionLeaderboard';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock data ────────────────────────────────────────────────────────────────
 
@@ -100,4 +100,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

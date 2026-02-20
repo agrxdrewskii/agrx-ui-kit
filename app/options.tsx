@@ -3,11 +3,11 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { OptionsTabLayout } from '@/components/layouts/OptionsTabLayout';
 import type { OptionContract } from '@/components/composites/OptionsChainRow';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 const CURRENT_PRICE = 1428.5;
 const CHANGE_PERCENT = 0.85;
@@ -108,4 +108,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

@@ -3,12 +3,12 @@
 
 import React, { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { CompetitionsListLayout } from '@/components/layouts/CompetitionsListLayout';
 import { CreateLeagueSheet } from '@/components/composites/CreateLeagueSheet';
 import type { CompetitionData } from '@/components/composites/CompetitionCard';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 
@@ -148,4 +148,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

@@ -9,7 +9,7 @@ import { Text, Checkbox } from '@/components/primitives';
 import { SingleFieldLayout } from '@/components/layouts';
 import { useRegistrationStore, useAuthStore } from '@/stores';
 import { ConfirmationDialog as ConfirmationDialog } from '@/components/composites';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 export default function RegisterTermsScreen() {
   const router = useRouter();
@@ -96,7 +96,7 @@ export default function RegisterTermsScreen() {
                 </Text>
               </View>
             </View>
-  
+
             {/* Newsletter Subscription */}
             <View style={styles.checkboxRow}>
               <Checkbox
@@ -106,7 +106,7 @@ export default function RegisterTermsScreen() {
               <Text variant="body">Subscribe to trading insights</Text>
             </View>
           </View>
-  
+
           {showDialog && (
             <ConfirmationDialog
               title="Registration Successful"

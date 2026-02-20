@@ -3,11 +3,11 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { CopyTradingLeaderboardLayout } from '@/components/layouts/CopyTradingLeaderboardLayout';
 import type { LeaderData } from '@/components/composites/LeaderboardItem';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 const MOCK_LEADERS: LeaderData[] = [
   {
@@ -94,4 +94,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

@@ -3,7 +3,7 @@
 
 import React, { useState, useCallback, useMemo, useRef } from 'react';
 import { Alert, View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import {
   StrategyBuilderLayout,
@@ -132,4 +132,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

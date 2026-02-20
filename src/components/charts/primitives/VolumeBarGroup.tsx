@@ -54,7 +54,7 @@ function VolumeBarGroupComponent({
       const isGain = d.close >= d.open;
 
       // Use dedicated volume colors (already include opacity), fallback to candle colors
-      const barColor = isGain 
+      const barColor = isGain
         ? (volumeGainColor ?? gainColor)
         : (volumeLossColor ?? lossColor);
 

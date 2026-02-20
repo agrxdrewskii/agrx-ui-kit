@@ -3,12 +3,12 @@
 
 import React, { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { TradingLadderLayout } from '@/components/layouts/TradingLadderLayout';
 import type { PriceLevel } from '@/components/composites/PriceLevelRow';
 import type { WorkingOrder } from '@/components/composites/WorkingOrderIndicator';
 import { useRouter } from 'expo-router';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // 21 price levels: 1,426.00 → 1,431.00 in 0.25 increments
 // Current price = 1,428.50 | POC = 1,428.75 (highest volume)
@@ -134,4 +134,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

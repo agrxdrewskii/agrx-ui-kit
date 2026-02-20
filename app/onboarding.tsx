@@ -3,7 +3,7 @@
 
 import React, { useState, useCallback } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import {
   OnboardingScreenLayout,
@@ -11,7 +11,7 @@ import {
   type InterfaceMode,
 } from '@/components/layouts';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -58,4 +58,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

@@ -3,11 +3,11 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { CuratedPortfoliosScreenLayout } from '@/components/layouts/CuratedPortfoliosScreenLayout';
 import type { CuratedPortfolioData } from '@/components/composites/PortfolioCard';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock data ────────────────────────────────────────────────────────
 
@@ -124,4 +124,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

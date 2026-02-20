@@ -3,13 +3,13 @@
 
 import React, { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { ResponsibleTradingSettingsLayout } from '@/components/layouts/ResponsibleTradingSettingsLayout';
 import type { LossLimits } from '@/components/composites/LossLimitSetting';
 import type { BreakDuration } from '@/components/composites/TakeABreakModal';
 import type { NudgeData } from '@/components/composites/EducationalNudge';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 
@@ -105,4 +105,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

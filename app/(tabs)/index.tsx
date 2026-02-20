@@ -4,7 +4,7 @@
 import React, { useCallback } from 'react';
 import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary';
 import Animated, { FadeIn, Easing } from 'react-native-reanimated';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { useModeStore } from '@/stores/useModeStore';
 import { HomeScreenLayout } from '@/components/layouts/HomeScreenLayout';
@@ -107,4 +107,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

@@ -66,8 +66,8 @@ function CandlestickGroupComponent({
     <>
       {candles.map((c, i) => {
         const color = c.isGain ? gainColor : lossColor;
-        const wickColor = c.isGain 
-          ? (wickGainColor ?? gainColor) 
+        const wickColor = c.isGain
+          ? (wickGainColor ?? gainColor)
           : (wickLossColor ?? lossColor);
         const bodyHeight = Math.max(1, c.bodyBottom - c.bodyTop);
         const halfW = c.width / 2;

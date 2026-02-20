@@ -3,12 +3,12 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { FormField } from '@/components/composites';
 import { SingleFieldLayout } from '@/components/layouts';
 import { useRegistrationStore } from '@/stores/useRegistrationStore';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 export default function RegisterPasswordScreen() {
   const router = useRouter();
@@ -65,4 +65,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

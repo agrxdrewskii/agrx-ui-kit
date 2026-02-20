@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { IconButton } from '@/components/primitives';
 import { TradingInterface } from '@/components/composites/TradingInterface';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 export default function TradeExecuteScreen(): React.JSX.Element {
   const router = useRouter();

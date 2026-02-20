@@ -10,7 +10,7 @@ import { useRouter } from 'expo-router';
 import { Text, GlassCard, IconButton, Button, ProgressBar } from '@/components/primitives';
 import { QuizQuestion, RewardConfirmation } from '@/components/composites';
 import type { QuizQuestionData } from '@/components/composites/QuizQuestion';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Lesson Content ───────────────────────────────────────────────────────────
 const LESSONS = [
@@ -127,7 +127,7 @@ export default function LearnModuleScreen() {
           {/* Spacer keeps title centered by matching IconButton width */}
           <View style={styles.headerSpacer} />
         </View>
-  
+
         {/* Progress bar */}
         <View style={styles.progressWrapper}>
           <ProgressBar
@@ -136,7 +136,7 @@ export default function LearnModuleScreen() {
             accessibilityLabel={`Module progress: ${progressPercent}%`}
           />
         </View>
-  
+
         {/* Content */}
         <ScrollView
           style={styles.scroll}
@@ -162,10 +162,10 @@ export default function LearnModuleScreen() {
               />
             )
           )}
-  
+
           <View style={styles.scrollSpacer} />
         </ScrollView>
-  
+
         {/* Bottom action */}
         <View style={[styles.bottomBar, { paddingBottom: insets.bottom + theme.spacing.p4 }]}>
           <Button
@@ -175,7 +175,7 @@ export default function LearnModuleScreen() {
             {isLastStep && allQuizAnswered ? 'Complete' : 'Next'}
           </Button>
         </View>
-  
+
         {/* Reward modal */}
         <RewardConfirmation
           visible={showReward}

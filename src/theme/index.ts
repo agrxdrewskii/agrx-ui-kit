@@ -1001,7 +1001,7 @@ const appThemes = { light: lightTheme, dark: darkTheme, oled: oledTheme };
 type AppThemes = typeof appThemes;
 type AppBreakpoints = typeof breakpoints;
 
- 
+
 declare module 'react-native-unistyles' {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   export interface UnistylesThemes extends AppThemes {}

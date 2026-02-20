@@ -5,7 +5,7 @@ import React, { useCallback } from 'react';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { LoginScreenLayout } from '@/components/layouts/LoginScreenLayout';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 export default function LoginScreen() {
   const router = useRouter();

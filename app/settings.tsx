@@ -11,7 +11,7 @@ import { ThemeSelector, type ThemeName } from '@/components/composites/ThemeSele
 import { Text, Switch, GlassCard } from '@/components/primitives';
 import { useModeStore } from '@/stores/useModeStore';
 import { useThemeStore } from '@/stores/useThemeStore';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ─── Settings Row ────────────────────────────────────────────────────────────
 
@@ -97,7 +97,7 @@ export default function SettingsScreen() {
               <Text variant="headline" style={styles.sectionLabel}>Appearance</Text>
               <ThemeSelector value={themeName} onValueChange={handleThemeChange} />
             </View>
-  
+
             {/* Mode Toggle */}
             <View style={styles.sectionBlock}>
               <Text variant="headline" style={styles.sectionLabel}>Trading Mode</Text>
@@ -120,7 +120,7 @@ export default function SettingsScreen() {
                 </View>
               </GlassCard>
             </View>
-  
+
             {/* Quick Links */}
             <View style={styles.sectionBlock}>
               <Text variant="headline" style={styles.sectionLabel}>More</Text>

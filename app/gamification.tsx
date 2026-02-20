@@ -17,7 +17,7 @@ import {
 import type { Achievement } from '@/components/composites/AchievementBadge';
 import type { Challenge } from '@/components/composites/ChallengeCard';
 import type { LeaderboardRowEntry } from '@/components/composites/LeaderboardRow';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 
@@ -93,7 +93,7 @@ export default function GamificationScreen() {
           <Text variant="headline" style={styles.headerTitle}>Gamification</Text>
           <View style={styles.backPlaceholder} />
         </View>
-  
+
         {/* Gamification stats */}
         <ProfileGamificationSection
           level={12}
@@ -106,7 +106,7 @@ export default function GamificationScreen() {
           dailyChallenge={DAILY_CHALLENGE}
           onClaimChallenge={handleClaimChallenge}
         />
-  
+
         {/* Leaderboard */}
         <View style={styles.leaderboardWrapper}>
           <LeaderboardScreenLayout

@@ -3,12 +3,12 @@
 
 import React, { useState, useCallback, useMemo } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { PortfolioDetailLayout } from '@/components/layouts/PortfolioDetailLayout';
 import { InvestmentInputSheetLayout } from '@/components/composites/InvestmentInputSheetLayout';
 import type { CuratedPortfolioData } from '@/components/composites/PortfolioCard';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock portfolio ───────────────────────────────────────────────────
 
@@ -114,4 +114,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

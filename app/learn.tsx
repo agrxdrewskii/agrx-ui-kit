@@ -3,11 +3,11 @@
 
 import React, { useCallback } from 'react';
 import { Alert, View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { LearnAndEarnHubLayout } from '@/components/layouts';
 import type { LearnModule } from '@/components/composites/ModuleListItem';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Mock Data ────────────────────────────────────────────────────────────────
 const MOCK_MODULES: LearnModule[] = [
@@ -98,4 +98,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

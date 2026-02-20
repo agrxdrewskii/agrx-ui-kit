@@ -3,12 +3,12 @@
 
 import React, { useCallback, useState, useMemo } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LeaderProfileLayout } from '@/components/layouts/LeaderProfileLayout';
 import { CopyTraderConfirmationLayout } from '@/components/layouts/CopyTraderConfirmationLayout';
 import type { LeaderData } from '@/components/composites/LeaderboardItem';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 const LEADER: LeaderData = {
   id: '1',
@@ -98,7 +98,7 @@ export default function LeaderProfileScreen() {
           onCopy={handleCopy}
           onBack={handleBack}
         />
-  
+
         {showConfirmation && (
           <CopyTraderConfirmationLayout
             leader={LEADER}
@@ -120,4 +120,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

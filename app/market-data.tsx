@@ -4,12 +4,12 @@
 
 import React, { useMemo, useCallback } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { MarketDataScreenLayout } from '@/components/layouts/MarketDataScreenLayout';
 import type { MarketDataPoint } from '@/components/layouts/MarketDataScreenLayout';
 import type { AssetMetric } from '@/components/composites/AssetDetails';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ─── Mock Data Lookup ────────────────────────────────────────────────────────
 
@@ -150,4 +150,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

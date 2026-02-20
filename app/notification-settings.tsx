@@ -3,11 +3,11 @@
 
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { NotificationSettingsLayout } from '@/components/layouts/NotificationSettingsLayout';
 import type { NotificationCategory } from '@/components/composites/NotificationItem';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ── Screen ──────────────────────────────────────────────────────────────────
 
@@ -51,4 +51,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;

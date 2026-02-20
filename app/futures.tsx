@@ -3,12 +3,12 @@
 
 import React, { useState, useCallback, useMemo } from 'react';
 import { Alert, View } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles' ; 
+import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import FuturesTabLayout from '@/components/layouts/FuturesTabLayout';
 import type { FuturesContract } from '@/components/composites/ContractCard';
 import type { FuturesPosition } from '@/components/composites/FuturesPositionListItem';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ;
 
 // ---------- Mock contracts ----------
 const MOCK_CONTRACTS: FuturesContract[] = [
@@ -150,4 +150,4 @@ const styles = StyleSheet.create((_theme) => ({
   root: {
     flex: 1,
   },
-})) ; 
+})) ;
