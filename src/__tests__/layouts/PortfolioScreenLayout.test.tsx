@@ -84,10 +84,10 @@ describe('PortfolioScreenLayout', () => {
       expect(() => render(<PortfolioScreenLayout {...DEFAULT_PROPS} />)).not.toThrow();
     });
 
-    it('renders portfolio tab bar', () => {
-      render(<PortfolioScreenLayout {...DEFAULT_PROPS} />);
-      expect(screen.getByLabelText('All positions tab')).toBeTruthy();
-    });
+      it('renders portfolio tab bar', () => {
+        render(<PortfolioScreenLayout {...DEFAULT_PROPS} />);
+        expect(screen.getByLabelText('All tab')).toBeTruthy();
+      });
 
     it('renders transaction history header', () => {
       render(<PortfolioScreenLayout {...DEFAULT_PROPS} />);
