@@ -5,6 +5,42 @@ import { StyleSheet as RNStyleSheet } from 'react-native';
 
 const FONT = 'System';
 
+// Shared gradient button lighting constants (same values as dark theme)
+const SHARED_LIGHTING = {
+  glossStops: [
+    'rgba(255,255,255,0.28)',
+    'rgba(255,255,255,0.18)',
+    'rgba(255,255,255,0.08)',
+    'rgba(255,255,255,0.02)',
+    'rgba(255,255,255,0)',
+    'rgba(0,0,0,0)',
+    'rgba(0,0,0,0.02)',
+    'rgba(0,0,0,0.06)',
+    'rgba(0,0,0,0.10)',
+  ],
+  edgeTopColor: 'rgba(255,255,255,0.45)',
+  edgeBtmColor: 'rgba(0,30,70,0.12)',
+  borderTop: 'rgba(255,255,255,0.12)',
+  borderLeft: 'rgba(255,255,255,0.08)',
+  borderRight: 'rgba(255,255,255,0.06)',
+  borderBtm: 'rgba(0,0,0,0.10)',
+  wrapperStart: 'rgba(40,48,65,0.60)',
+  wrapperMid: 'rgba(16,20,30,0.75)',
+  wrapperEnd: 'rgba(8,10,18,0.85)',
+};
+
+const RADIAL_STOPS_PLACEHOLDER = [
+  '#fff', '#eee', '#ddd', '#ccc', '#bbb',
+  '#aaa', '#999', '#888', '#777', '#666',
+] as const;
+
+const HOTSPOT_STOPS_PLACEHOLDER = [
+  'rgba(255,255,255,0.5)',
+  'rgba(255,255,255,0.25)',
+  'rgba(255,255,255,0.1)',
+  'rgba(255,255,255,0)',
+] as const;
+
 const theme = {
   colors: {
     background: '#000000',
@@ -14,6 +50,7 @@ const theme = {
     secondaryLabel: '#EBEBF5',
     tertiaryLabel: '#5B7694',
     separator: '#38383A',
+    separatorBold: 'rgba(255,255,255,0.12)',
     accent: '#0A84FF',
     accentSecondary: '#0071EB',
     accentButtonText: '#FFFFFF',
@@ -34,6 +71,7 @@ const theme = {
     cardBorder: '#38383A',
     cardBorderAccent: '#1A4A80',
     chartGrid: '#2C2C2E',
+    gradientButtonText: 'rgba(0,0,0,0.72)',
   },
   spacing: {
     p1: 4, p2: 8, p3: 12, p4: 16, p5: 20, p6: 24,
@@ -43,22 +81,11 @@ const theme = {
   },
   radii: { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, full: 9999 },
   sizes: {
-    avatarXs: 24,
-    avatarSm: 32,
-    avatarMd: 40,
-    avatarLg: 56,
-    avatarXl: 80,
-    iconXs: 12,
-    iconSm: 16,
-    iconMd: 20,
-    iconLg: 24,
-    iconXl: 32,
-    touchTarget: 44,
-    touchTargetSm: 36,
-    touchTargetLg: 52,
+    avatarXs: 24, avatarSm: 32, avatarMd: 40, avatarLg: 56, avatarXl: 80,
+    iconXs: 12, iconSm: 16, iconMd: 20, iconLg: 24, iconXl: 32,
+    touchTarget: 44, touchTargetSm: 36, touchTargetLg: 52,
     statusDot: 6,
-    sparklineHeight: 32,
-    sparklineWidth: 56,
+    sparklineHeight: 32, sparklineWidth: 56,
     keypadButtonHeight: 60,
   },
   typography: {
@@ -104,55 +131,88 @@ const theme = {
     mono: 'Courier',
   },
   shadows: {
-    xs: { shadowOpacity: 0 },
-    sm: { shadowOpacity: 0 },
-    md: { shadowOpacity: 0 },
-    lg: { shadowOpacity: 0 },
-    xl: { shadowOpacity: 0 },
+    xs: { shadowColor: '#000', shadowOpacity: 0, shadowOffset: { width: 0, height: 1 }, shadowRadius: 2 },
+    sm: { shadowColor: '#000', shadowOpacity: 0, shadowOffset: { width: 0, height: 2 }, shadowRadius: 4 },
+    md: { shadowColor: '#000', shadowOpacity: 0, shadowOffset: { width: 0, height: 4 }, shadowRadius: 8 },
+    lg: { shadowColor: '#000', shadowOpacity: 0, shadowOffset: { width: 0, height: 8 }, shadowRadius: 16 },
+    xl: { shadowColor: '#000', shadowOpacity: 0, shadowOffset: { width: 0, height: 16 }, shadowRadius: 24 },
   },
-    button: {
-      soft: { background: '#2C2C2E', backgroundHover: '#3A3A3C', border: '#48484A', text: '#FFFFFF' },
-      ghost: { background: 'transparent', backgroundHover: 'rgba(255,255,255,0.08)', border: '#48484A', borderHover: '#636366', text: '#FFFFFF' },
+  button: {
+    ...SHARED_LIGHTING,
+    glowOpacity: 0.1,
+    soft: {
+      background: '#2C2C2E', backgroundHover: '#3A3A3C',
+      border: '#48484A', text: '#FFFFFF',
     },
-    card: {
-      blurIntensity: 40,
-      blurTint: 'dark' as const,
-      shadowColor: '#000000',
-      innerHighlight: 'rgba(255,255,255,0.08)',
+    ghost: {
+      background: 'transparent', backgroundHover: 'rgba(255,255,255,0.08)',
+      border: '#48484A', borderHover: '#636366', text: '#FFFFFF',
     },
-    nav: {
-      indicatorBg: '#0A84FF',
-      activeIcon: '#1C1C1E',
-      activeLabel: '#FFFFFF',
-      borderTop: 'rgba(255,255,255,0.14)',
-      borderSide: 'rgba(255,255,255,0.08)',
-      borderBottom: 'rgba(255,255,255,0.04)',
-      fabGradient: ['#0A84FF', '#1A3A5C'] as const,
-      fabIcon: '#1C1C1E',
-      fabShadow: '#0A84FF',
-      fabBorder: 'rgba(255,255,255,0.12)',
+    accent: {
+      radialStops: RADIAL_STOPS_PLACEHOLDER,
+      hotspotStops: HOTSPOT_STOPS_PLACEHOLDER,
+      glowColor: '#0A84FF',
     },
-    chart: {
-      gain: '#30D158',
-      loss: '#FF453A',
-      gainFill: 'rgba(48,209,88,0.12)',
-      lossFill: 'rgba(255,69,58,0.12)',
-      neutral: '#8E8E93',
-      volumeOpacity: 0.5,
-      wickUp: '#30D158',
-      wickDown: '#FF453A',
-      volumeUp: 'rgba(48,209,88,0.5)',
-      volumeDown: 'rgba(255,69,58,0.5)',
-      grid: '#2C2C2E',
-      crosshair: '#636366',
-      background: '#000000',
-      indicators: {},
-      gainCB: '#30D158',
-      lossCB: '#FF453A',
-      gainFillCB: 'rgba(48,209,88,0.12)',
-      lossFillCB: 'rgba(255,69,58,0.12)',
+    gain: {
+      radialStops: RADIAL_STOPS_PLACEHOLDER,
+      hotspotStops: HOTSPOT_STOPS_PLACEHOLDER,
+      glowColor: '#30D158',
     },
-  };
+    loss: {
+      radialStops: RADIAL_STOPS_PLACEHOLDER,
+      hotspotStops: HOTSPOT_STOPS_PLACEHOLDER,
+      glowColor: '#FF453A',
+    },
+    warn: {
+      radialStops: RADIAL_STOPS_PLACEHOLDER,
+      hotspotStops: HOTSPOT_STOPS_PLACEHOLDER,
+      glowColor: '#FFD60A',
+    },
+  },
+  card: {
+    blurIntensity: 40,
+    blurTint: 'dark' as const,
+    shadowColor: '#000000',
+    innerHighlight: 'rgba(255,255,255,0.08)',
+  },
+  nav: {
+    indicatorBg: '#0A84FF',
+    activeIcon: '#1C1C1E',
+    activeLabel: '#FFFFFF',
+    borderTop: 'rgba(255,255,255,0.14)',
+    borderSide: 'rgba(255,255,255,0.08)',
+    borderBottom: 'rgba(255,255,255,0.04)',
+    fabGradient: ['#0A84FF', '#1A3A5C'] as const,
+    fabIcon: '#1C1C1E',
+    fabShadow: '#0A84FF',
+    fabBorder: 'rgba(255,255,255,0.12)',
+  },
+  chart: {
+    gain: '#30D158',
+    loss: '#FF453A',
+    gainFill: 'rgba(48,209,88,0.12)',
+    lossFill: 'rgba(255,69,58,0.12)',
+    neutral: '#8E8E93',
+    volumeOpacity: 0.5,
+    wickUp: '#30D158',
+    wickDown: '#FF453A',
+    volumeUp: 'rgba(48,209,88,0.5)',
+    volumeDown: 'rgba(255,69,58,0.5)',
+    grid: '#2C2C2E',
+    crosshair: '#636366',
+    background: '#000000',
+    indicators: {},
+    gainCB: '#30D158',
+    lossCB: '#FF453A',
+    gainFillCB: 'rgba(48,209,88,0.12)',
+    lossFillCB: 'rgba(255,69,58,0.12)',
+  },
+  screenBg: {
+    colors: ['transparent', 'rgba(10,16,34,0.60)'],
+    start: { x: 0.5, y: 0 },
+    end: { x: 0.5, y: 1 },
+  },
+};
 
 export const useUnistyles = () => ({ theme, rt: {} });
 
@@ -161,10 +221,10 @@ export const UnistylesRuntime = {
 };
 
 // StyleSheet.create — accept both (theme => obj) and plain obj forms.
-// Strips out function-valued style entries (e.g. `container: (v) => ({...})`)
-// since RNStyleSheet.create cannot handle them; callers access them directly.
+// Strips out function-valued style entries since RNStyleSheet.create cannot handle them.
 export const StyleSheet = {
   hairlineWidth: 0.5,
+  absoluteFill: { position: 'absolute' as const, top: 0, left: 0, right: 0, bottom: 0 },
   create: (input: ((t: typeof theme) => object) | object) => {
     const resolved = typeof input === 'function' ? input(theme) : input;
     // RNStyleSheet.create can't handle function values — filter them out
