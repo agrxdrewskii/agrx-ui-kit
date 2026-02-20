@@ -146,7 +146,7 @@ export default function FuturesScreen() {
   );
 }
 
-const styles = StyleSheet.create((_theme) => ({
+const styles = StyleSheet.create((_) => ({
   root: {
     flex: 1,
   },

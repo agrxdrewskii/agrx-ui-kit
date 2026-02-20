@@ -130,7 +130,7 @@ export default function TradingLadderScreen() {
   );
 }
 
-const styles = StyleSheet.create((_theme) => ({
+const styles = StyleSheet.create((_) => ({
   root: {
     flex: 1,
   },

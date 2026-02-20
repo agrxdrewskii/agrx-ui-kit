@@ -54,7 +54,7 @@ export default function ShareCardScreen() {
   );
 }
 
-const styles = StyleSheet.create((_theme) => ({
+const styles = StyleSheet.create((_) => ({
   container: {
     flex: 1,
   },
