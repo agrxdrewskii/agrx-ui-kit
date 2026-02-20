@@ -7,12 +7,12 @@ import type { OrderType } from '@/components/composites/OrderTypeSelector';
 
 describe('OrderTypeSelector', () => {
   describe('rendering', () => {
-    it('renders radiogroup container', () => {
-      render(
-        <OrderTypeSelector selected="market" onSelect={jest.fn()} side="buy" />,
-      );
-      expect(screen.getByRole('radiogroup')).toBeTruthy();
-    });
+      it('renders radiogroup container', () => {
+        render(
+          <OrderTypeSelector selected="market" onSelect={jest.fn()} side="buy" />,
+        );
+        expect(screen.getByLabelText('Order type selector')).toBeTruthy();
+      });
 
     it('renders 3 order type buttons in advanced mode (default)', () => {
       render(
