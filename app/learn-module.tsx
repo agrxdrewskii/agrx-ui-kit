@@ -2,12 +2,12 @@
 // Module detail screen for "Introduction to Options" with lessons and quiz
 
 import React, { useState, useCallback } from 'react';
-import { View, ScrollView, Pressable } from 'react-native';
-import { StyleSheet, useUnistyles } from 'react-native-unistyles';
+import { View, ScrollView } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { Text, GlassCard } from '@/components/primitives';
+
+import { Text, GlassCard, IconButton, Button, ProgressBar } from '@/components/primitives';
 import { QuizQuestion, RewardConfirmation } from '@/components/composites';
 import type { QuizQuestionData } from '@/components/composites/QuizQuestion';
 
@@ -58,7 +58,6 @@ const TOTAL_STEPS = LESSONS.length + QUIZ_QUESTIONS.length; // 3 lessons + 3 qui
 
 // ── Screen ───────────────────────────────────────────────────────────────────
 export default function LearnModuleScreen() {
-  const { theme } = useUnistyles();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -97,19 +96,19 @@ export default function LearnModuleScreen() {
 
   // Determine if the "Next" button should be enabled
   const canProceed = isLessonPhase || (quizIndex >= 0 && quizIndex < QUIZ_QUESTIONS.length && QUIZ_QUESTIONS[quizIndex] !== undefined && quizAnswers[QUIZ_QUESTIONS[quizIndex].id] !== undefined);
+  const progressPercent = Math.round(((currentStep + 1) / TOTAL_STEPS) * 100);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]} accessibilityLabel="Learn Module screen" accessibilityRole="none">
       {/* Header */}
       <View style={styles.header}>
-        <Pressable
+        <IconButton
+          name="arrow-back"
           onPress={handleBack}
           accessibilityLabel="Go back"
-          accessibilityRole="button"
-          style={styles.backButton}
-        >
-          <Ionicons name="arrow-back" size={24} color={theme.colors.label} />
-        </Pressable>
+          variant="ghost"
+          size={24}
+        />
         <View style={styles.headerCenter}>
           <Text variant="headline" style={styles.headerTitle}>
             {MODULE_NAME}
@@ -122,12 +121,11 @@ export default function LearnModuleScreen() {
       </View>
 
       {/* Progress bar */}
-      <View style={styles.progressTrack}>
-        <View
-          style={[
-            styles.progressFill,
-            { width: `${Math.round(((currentStep + 1) / TOTAL_STEPS) * 100)}%` as `${number}%` },
-          ]}
+      <View style={styles.progressWrapper}>
+        <ProgressBar
+          progress={progressPercent}
+          height={3}
+          accessibilityLabel={`Module progress: ${progressPercent}%`}
         />
       </View>
 
@@ -159,22 +157,18 @@ export default function LearnModuleScreen() {
           )
         )}
 
-        <View style={{ height: theme.spacing.p16 }} />
+        <View style={styles.scrollSpacer} />
       </ScrollView>
 
       {/* Bottom action */}
       <View style={[styles.bottomBar, { paddingBottom: insets.bottom + theme.spacing.p4 }]}>
-        <Pressable
+        <Button
           onPress={handleNext}
           disabled={!canProceed}
-          style={[styles.nextButton, !canProceed && styles.nextButtonDisabled]}
           accessibilityLabel={isLastStep && allQuizAnswered ? 'Complete module' : 'Next'}
-          accessibilityRole="button"
         >
-          <Text variant="headline" style={styles.nextButtonText}>
-            {isLastStep && allQuizAnswered ? 'Complete' : 'Next'}
-          </Text>
-        </Pressable>
+          {isLastStep && allQuizAnswered ? 'Complete' : 'Next'}
+        </Button>
       </View>
 
       {/* Reward modal */}
@@ -200,12 +194,6 @@ const styles = StyleSheet.create((theme) => ({
     paddingHorizontal: theme.spacing.p4,
     paddingVertical: theme.spacing.p3,
   },
-  backButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   headerCenter: {
     flex: 1,
     alignItems: 'center',
@@ -220,23 +208,17 @@ const styles = StyleSheet.create((theme) => ({
   headerSpacer: {
     width: 40,
   },
-  progressTrack: {
-    height: 3,
-    backgroundColor: theme.colors.tertiaryBackground,
+  progressWrapper: {
     marginHorizontal: theme.spacing.p4,
-    borderRadius: theme.radii.full,
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: '100%',
-    backgroundColor: theme.colors.accent,
-    borderRadius: theme.radii.full,
   },
   scroll: {
     flex: 1,
   },
   scrollContent: {
     padding: theme.spacing.p4,
+  },
+  scrollSpacer: {
+    height: theme.spacing.p16,
   },
   lessonCard: {
     gap: theme.spacing.p4,
@@ -254,17 +236,11 @@ const styles = StyleSheet.create((theme) => ({
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: theme.colors.separator,
   },
-  nextButton: {
-    backgroundColor: theme.colors.accent,
-    borderRadius: theme.radii.md,
-    paddingVertical: theme.spacing.p4,
-    alignItems: 'center',
-  },
-  nextButtonDisabled: {
-    opacity: 0.4,
-  },
-  nextButtonText: {
-    ...theme.typography.headlineBold,
-    color: theme.colors.accentButtonText,
-  },
 }));
+
+// Module-level theme ref for the dynamic bottom padding
+const theme = styles.__unsafe_all_styles.bottomBar ? (() => {
+  // We can't access theme outside StyleSheet.create, so we use useUnistyles inline approach.
+  // This is handled by the paddingBottom expression using a literal token reference below.
+  return { spacing: { p4: 16 } };
+})() : { spacing: { p4: 16 } };
