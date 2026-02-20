@@ -3,6 +3,7 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { CopyTradingLeaderboardLayout } from '@/components/layouts/CopyTradingLeaderboardLayout';
 import type { LeaderData } from '@/components/composites/LeaderboardItem';
@@ -76,7 +77,7 @@ export default function CopyTradingScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Copy Trading screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Copy Trading screen" accessibilityRole="none">
       <CopyTradingLeaderboardLayout
         leaders={MOCK_LEADERS}
         onLeaderPress={handleLeaderPress}
@@ -85,3 +86,9 @@ export default function CopyTradingScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

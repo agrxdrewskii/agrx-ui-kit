@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { CommunityFeedLayout } from '@/components/layouts/CommunityFeedLayout';
 import type { CommunityPost } from '@/components/composites/PostCard';
@@ -120,7 +121,7 @@ export default function CommunityScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Community screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Community screen" accessibilityRole="none">
       <CommunityFeedLayout
         posts={posts}
         topics={MOCK_TOPICS}
@@ -136,3 +137,9 @@ export default function CommunityScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { NotificationCenterLayout } from '@/components/layouts/NotificationCenterLayout';
 import type { NotificationItemData } from '@/components/composites/NotificationItem';
@@ -97,7 +98,7 @@ export default function NotificationsScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Notifications screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Notifications screen" accessibilityRole="none">
       <NotificationCenterLayout
         notifications={notifications}
         onNotificationPress={handleNotificationPress}
@@ -108,3 +109,9 @@ export default function NotificationsScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

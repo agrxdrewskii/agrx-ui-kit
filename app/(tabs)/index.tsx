@@ -4,6 +4,7 @@
 import React, { useCallback } from 'react';
 import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary';
 import Animated, { FadeIn, Easing } from 'react-native-reanimated';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { useModeStore } from '@/stores/useModeStore';
 import { HomeScreenLayout } from '@/components/layouts/HomeScreenLayout';
@@ -75,7 +76,7 @@ export default function HomeScreen() {
     <TabErrorBoundary tabName="Home">
       <Animated.View
         entering={FadeIn.duration(250).easing(Easing.bezier(0.25, 0.1, 0.25, 1))}
-        style={{ flex: 1 }}
+        style={styles.root}
         accessibilityLabel="Home screen"
         accessibilityRole="none"
       >
@@ -101,3 +102,9 @@ export default function HomeScreen() {
     </TabErrorBoundary>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

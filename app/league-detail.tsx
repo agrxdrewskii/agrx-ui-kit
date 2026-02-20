@@ -3,6 +3,7 @@
 
 import React, { useCallback } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import {
@@ -64,7 +65,7 @@ export default function LeagueDetailScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="League Detail screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="League Detail screen" accessibilityRole="none">
       <LeagueDetailLayout
         league={LEAGUE}
         members={MEMBERS}
@@ -76,3 +77,9 @@ export default function LeagueDetailScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

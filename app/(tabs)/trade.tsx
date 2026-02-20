@@ -4,6 +4,7 @@
 import React, { useCallback } from 'react';
 import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary';
 import Animated, { FadeIn, Easing } from 'react-native-reanimated';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { useModeStore } from '@/stores/useModeStore';
 import { TradeScreenLayout } from '@/components/layouts/TradeScreenLayout';
@@ -66,7 +67,7 @@ export default function TradeScreen() {
     <TabErrorBoundary tabName="Trade">
       <Animated.View
         entering={FadeIn.duration(250).easing(Easing.bezier(0.25, 0.1, 0.25, 1))}
-        style={{ flex: 1 }}
+        style={styles.root}
         accessibilityLabel="Trade screen"
         accessibilityRole="none"
       >
@@ -82,3 +83,9 @@ export default function TradeScreen() {
     </TabErrorBoundary>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { LiveEventsScreenLayout } from '@/components/layouts/LiveEventsScreenLayout';
 import type { MarketEvent } from '@/components/composites/EventCard';
@@ -112,7 +113,7 @@ export default function EventsScreen() {
   }, []);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Events screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Events screen" accessibilityRole="none">
       <LiveEventsScreenLayout
         events={MOCK_EVENTS}
         activeBanner={banner}
@@ -125,3 +126,9 @@ export default function EventsScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

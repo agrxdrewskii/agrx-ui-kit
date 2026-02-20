@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { ApiSettingsLayout } from '@/components/layouts/ApiSettingsLayout';
 import { GenerateApiKeyForm } from '@/components/composites/GenerateApiKeyForm';
@@ -122,7 +123,7 @@ export default function ApiSettingsScreen() {
   }, []);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="API Settings screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="API Settings screen" accessibilityRole="none">
       <ApiSettingsLayout
         keys={keys}
         webhook={webhook}
@@ -151,3 +152,9 @@ export default function ApiSettingsScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

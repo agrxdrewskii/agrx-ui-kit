@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { CompetitionsListLayout } from '@/components/layouts/CompetitionsListLayout';
 import { CreateLeagueSheet } from '@/components/composites/CreateLeagueSheet';
@@ -123,7 +124,7 @@ export default function CompetitionsScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Competitions screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Competitions screen" accessibilityRole="none">
       <CompetitionsListLayout
         competitions={MOCK_COMPETITIONS}
         onCompetitionPress={handleCompetitionPress}
@@ -139,3 +140,9 @@ export default function CompetitionsScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

@@ -3,6 +3,7 @@
 
 import React, { useState, useCallback, useMemo, useRef } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import {
   StrategyBuilderLayout,
@@ -105,7 +106,7 @@ export default function StrategyBuilderScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Strategy Builder screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Strategy Builder screen" accessibilityRole="none">
     <StrategyBuilderLayout
       legs={legs}
       underlying="FTSE25"
@@ -123,3 +124,9 @@ export default function StrategyBuilderScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

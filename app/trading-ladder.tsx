@@ -3,6 +3,7 @@
 
 import React, { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { TradingLadderLayout } from '@/components/layouts/TradingLadderLayout';
 import type { PriceLevel } from '@/components/composites/PriceLevelRow';
 import type { WorkingOrder } from '@/components/composites/WorkingOrderIndicator';
@@ -108,7 +109,7 @@ export default function TradingLadderScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Trading Ladder screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Trading Ladder screen" accessibilityRole="none">
     <TradingLadderLayout
       symbol="FTSE25"
       levels={levels}
@@ -125,3 +126,9 @@ export default function TradingLadderScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

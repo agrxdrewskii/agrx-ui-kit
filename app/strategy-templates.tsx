@@ -3,6 +3,7 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import {
   TemplateLibraryLayout,
@@ -120,7 +121,7 @@ export default function StrategyTemplatesScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Strategy Templates screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Strategy Templates screen" accessibilityRole="none">
       <TemplateLibraryLayout
         templates={MOCK_TEMPLATES}
         onSelectTemplate={handleSelectTemplate}
@@ -129,3 +130,9 @@ export default function StrategyTemplatesScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

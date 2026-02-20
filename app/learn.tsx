@@ -3,6 +3,7 @@
 
 import React, { useCallback } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { LearnAndEarnHubLayout } from '@/components/layouts';
 import type { LearnModule } from '@/components/composites/ModuleListItem';
@@ -78,7 +79,7 @@ export default function LearnScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Learn screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Learn screen" accessibilityRole="none">
       <LearnAndEarnHubLayout
         modules={MOCK_MODULES}
         totalCreditsEarned={TOTAL_EARNED}
@@ -89,3 +90,9 @@ export default function LearnScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

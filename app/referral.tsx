@@ -3,6 +3,7 @@
 
 import React, { useCallback } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { ReferralProgramScreenLayout } from '@/components/layouts/ReferralProgramScreenLayout';
@@ -73,7 +74,7 @@ export default function ReferralScreen() {
   }, []);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Referral screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Referral screen" accessibilityRole="none">
       <ReferralProgramScreenLayout
         stats={MOCK_STATS}
         entries={MOCK_ENTRIES}
@@ -83,3 +84,9 @@ export default function ReferralScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

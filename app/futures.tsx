@@ -3,6 +3,7 @@
 
 import React, { useState, useCallback, useMemo } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import FuturesTabLayout from '@/components/layouts/FuturesTabLayout';
 import type { FuturesContract } from '@/components/composites/ContractCard';
@@ -127,7 +128,7 @@ export default function FuturesScreen() {
   }, [selectedContract]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Futures screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Futures screen" accessibilityRole="none">
       <FuturesTabLayout
         contracts={MOCK_CONTRACTS}
         selectedContract={selectedContract!}
@@ -141,3 +142,9 @@ export default function FuturesScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

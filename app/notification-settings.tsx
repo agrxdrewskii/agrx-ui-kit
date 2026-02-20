@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { NotificationSettingsLayout } from '@/components/layouts/NotificationSettingsLayout';
 import type { NotificationCategory } from '@/components/composites/NotificationItem';
@@ -33,7 +34,7 @@ export default function NotificationSettingsScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Notification Settings screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Notification Settings screen" accessibilityRole="none">
       <NotificationSettingsLayout
         settings={settings}
         onToggle={handleToggle}
@@ -42,3 +43,9 @@ export default function NotificationSettingsScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

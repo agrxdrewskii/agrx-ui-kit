@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState, useMemo } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LeaderProfileLayout } from '@/components/layouts/LeaderProfileLayout';
 import { CopyTraderConfirmationLayout } from '@/components/layouts/CopyTraderConfirmationLayout';
@@ -87,7 +88,7 @@ export default function LeaderProfileScreen() {
   }, []);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Leader Profile screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Leader Profile screen" accessibilityRole="none">
       <LeaderProfileLayout
         leader={LEADER}
         chartData={chartData}
@@ -111,3 +112,9 @@ export default function LeaderProfileScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

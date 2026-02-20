@@ -4,6 +4,7 @@
 
 import React, { useMemo, useCallback } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { MarketDataScreenLayout } from '@/components/layouts/MarketDataScreenLayout';
 import type { MarketDataPoint } from '@/components/layouts/MarketDataScreenLayout';
@@ -126,7 +127,7 @@ export default function MarketDataScreen() {
   }, [router, stock.symbol]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Market Data screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Market Data screen" accessibilityRole="none">
       <MarketDataScreenLayout
         symbol={stock.symbol}
         name={stock.name}
@@ -141,3 +142,9 @@ export default function MarketDataScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

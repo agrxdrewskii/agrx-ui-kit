@@ -3,6 +3,7 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { OptionsTabLayout } from '@/components/layouts/OptionsTabLayout';
 import type { OptionContract } from '@/components/composites/OptionsChainRow';
@@ -85,7 +86,7 @@ export default function OptionsScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Options screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Options screen" accessibilityRole="none">
       <OptionsTabLayout
         symbol={SYMBOL}
         currentPrice={CURRENT_PRICE}
@@ -99,3 +100,9 @@ export default function OptionsScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

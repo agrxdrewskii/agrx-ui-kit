@@ -3,6 +3,7 @@
 
 import React, { useCallback, useMemo } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { DemoModeScreenLayout } from '@/components/layouts/DemoModeScreenLayout';
 import type { LeaderboardEntry } from '@/components/composites/CompetitionLeaderboard';
@@ -75,7 +76,7 @@ export default function DemoScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Demo Mode screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Demo Mode screen" accessibilityRole="none">
       <DemoModeScreenLayout
         balance={BALANCE}
         dailyPnl={DAILY_PNL}
@@ -91,3 +92,9 @@ export default function DemoScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

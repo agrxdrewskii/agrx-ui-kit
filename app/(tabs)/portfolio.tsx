@@ -238,7 +238,7 @@ export default function PortfolioScreen() {
 
   return (
     <TabErrorBoundary tabName="Portfolio">
-      <View style={{ flex: 1 }} accessibilityLabel="Portfolio screen" accessibilityRole="none">
+      <View style={styles.root} accessibilityLabel="Portfolio screen" accessibilityRole="none">
         <PortfolioScreenLayout
           totalValue={48352.8}
           cashAvailable={8750.0}
@@ -270,3 +270,9 @@ export default function PortfolioScreen() {
     </TabErrorBoundary>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

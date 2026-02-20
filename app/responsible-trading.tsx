@@ -3,6 +3,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { ResponsibleTradingSettingsLayout } from '@/components/layouts/ResponsibleTradingSettingsLayout';
 import type { LossLimits } from '@/components/composites/LossLimitSetting';
@@ -78,7 +79,7 @@ export default function ResponsibleTradingScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Responsible Trading screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Responsible Trading screen" accessibilityRole="none">
     <ResponsibleTradingSettingsLayout
       limits={limits}
       diversificationScore={68}
@@ -96,3 +97,9 @@ export default function ResponsibleTradingScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

@@ -3,6 +3,7 @@
 
 import React, { useState, useCallback } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { ResearchCenterLayout } from '@/components/layouts';
 import type { ScreenerFilter, ScreenerResult } from '@/components/composites';
@@ -35,7 +36,7 @@ export default function ResearchScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Research screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Research screen" accessibilityRole="none">
       <ResearchCenterLayout
         screenerResults={results}
         onApplyScreener={handleApplyScreener}
@@ -45,3 +46,9 @@ export default function ResearchScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

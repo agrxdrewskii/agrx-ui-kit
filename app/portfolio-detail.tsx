@@ -3,6 +3,7 @@
 
 import React, { useState, useCallback, useMemo } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { PortfolioDetailLayout } from '@/components/layouts/PortfolioDetailLayout';
 import { InvestmentInputSheetLayout } from '@/components/composites/InvestmentInputSheetLayout';
@@ -86,7 +87,7 @@ export default function PortfolioDetailScreen() {
   );
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Portfolio Detail screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Portfolio Detail screen" accessibilityRole="none">
       <PortfolioDetailLayout
         portfolio={BLUE_CHIPS_PORTFOLIO}
         chartData={chartData}
@@ -105,3 +106,9 @@ export default function PortfolioDetailScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

@@ -3,6 +3,7 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { CuratedPortfoliosScreenLayout } from '@/components/layouts/CuratedPortfoliosScreenLayout';
 import type { CuratedPortfolioData } from '@/components/composites/PortfolioCard';
@@ -106,7 +107,7 @@ export default function CuratedPortfoliosScreen() {
   }, [router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Curated Portfolios screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Curated Portfolios screen" accessibilityRole="none">
       <CuratedPortfoliosScreenLayout
         portfolios={MOCK_PORTFOLIOS}
         onPortfolioPress={handlePortfolioPress}
@@ -115,3 +116,9 @@ export default function CuratedPortfoliosScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 
