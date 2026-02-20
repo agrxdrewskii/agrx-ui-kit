@@ -30,6 +30,10 @@ jest.mock('@/components/charts/composites/DonutChart', () => ({
   DonutChart: () => null,
 }));
 
+jest.mock('@/components/charts/composites/SparklineChart', () => ({
+  SparklineChart: () => null,
+}));
+
 jest.mock('@/components/composites/PerformanceChart', () => ({
   PerformanceChart: () => null,
 }));
