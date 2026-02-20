@@ -3,7 +3,7 @@
 
 import React, { useState, useCallback } from 'react';
 import { View, ScrollView } from 'react-native';
-import { StyleSheet } from 'react-native-unistyles';
+import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
@@ -58,6 +58,7 @@ const TOTAL_STEPS = LESSONS.length + QUIZ_QUESTIONS.length; // 3 lessons + 3 qui
 
 // ── Screen ───────────────────────────────────────────────────────────────────
 export default function LearnModuleScreen() {
+  const { theme } = useUnistyles();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -94,8 +95,12 @@ export default function LearnModuleScreen() {
     router.back();
   }, [router]);
 
-  // Determine if the "Next" button should be enabled
-  const canProceed = isLessonPhase || (quizIndex >= 0 && quizIndex < QUIZ_QUESTIONS.length && QUIZ_QUESTIONS[quizIndex] !== undefined && quizAnswers[QUIZ_QUESTIONS[quizIndex].id] !== undefined);
+  const canProceed = isLessonPhase || (
+    quizIndex >= 0 &&
+    quizIndex < QUIZ_QUESTIONS.length &&
+    QUIZ_QUESTIONS[quizIndex] !== undefined &&
+    quizAnswers[QUIZ_QUESTIONS[quizIndex].id] !== undefined
+  );
   const progressPercent = Math.round(((currentStep + 1) / TOTAL_STEPS) * 100);
 
   return (
@@ -117,6 +122,7 @@ export default function LearnModuleScreen() {
             {currentStep + 1} / {TOTAL_STEPS}
           </Text>
         </View>
+        {/* Spacer keeps title centered by matching IconButton width */}
         <View style={styles.headerSpacer} />
       </View>
 
@@ -136,7 +142,6 @@ export default function LearnModuleScreen() {
         showsVerticalScrollIndicator={false}
       >
         {isLessonPhase ? (
-          /* Lesson content */
           <GlassCard style={styles.lessonCard}>
             <Text variant="title3" style={styles.lessonTitle}>
               {LESSONS[currentStep]!.title}
@@ -146,7 +151,6 @@ export default function LearnModuleScreen() {
             </Text>
           </GlassCard>
         ) : (
-          /* Quiz question */
           quizIndex >= 0 && quizIndex < QUIZ_QUESTIONS.length && (
             <QuizQuestion
               question={QUIZ_QUESTIONS[quizIndex]!}
@@ -237,10 +241,3 @@ const styles = StyleSheet.create((theme) => ({
     borderTopColor: theme.colors.separator,
   },
 }));
-
-// Module-level theme ref for the dynamic bottom padding
-const theme = styles.__unsafe_all_styles.bottomBar ? (() => {
-  // We can't access theme outside StyleSheet.create, so we use useUnistyles inline approach.
-  // This is handled by the paddingBottom expression using a literal token reference below.
-  return { spacing: { p4: 16 } };
-})() : { spacing: { p4: 16 } };
