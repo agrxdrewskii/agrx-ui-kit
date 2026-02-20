@@ -1,0 +1,16 @@
+# Codeowners for AGRX UI Kit
+#
+# PRs require approval from at least one of the listed owners before merging.
+#
+# Syntax:
+#   <pattern> @username1 @username2
+#
+# The * pattern matches all files. More specific patterns override general ones.
+
+# Global codeowners — approval from either required for all PRs
+* @agrxdrewskii @agrxnellas
+
+# Optional: Path-specific owners (uncomment and customize as needed)
+# /src/components/* @agrxdrewskii
+# /src/stores/* @agrxnellas
+# /src/theme/* @agrxdrewskii

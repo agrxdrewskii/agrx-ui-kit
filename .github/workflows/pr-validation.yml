@@ -1,0 +1,35 @@
+name: PR Validation
+
+on:
+  pull_request:
+    branches: [master]
+
+jobs:
+  validate:
+    name: Validate PR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Validate branch name
+        run: |
+          BRANCH_NAME="${{ github.head_ref }}"
+          if [[ ! "$BRANCH_NAME" =~ ^AGRX-[0-9]+_ ]]; then
+            echo "::error::Branch name must follow ticket convention: AGRX-XXX_description"
+            echo "Current branch: $BRANCH_NAME"
+            exit 1
+          fi
+          echo "Branch name validation passed: $BRANCH_NAME"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit

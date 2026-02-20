@@ -1,0 +1,51 @@
+// app/onboarding.tsx
+// Onboarding screen - Guided setup for account type and interface mode
+
+import { useState, useCallback } from 'react';
+import { View } from 'react-native';
+import { useRouter } from 'expo-router';
+import {
+  OnboardingScreenLayout,
+  type AccountType,
+  type InterfaceMode,
+} from '@/components/layouts';
+import { useAuthStore } from '@/stores/useAuthStore';
+
+export default function OnboardingScreen() {
+  const router = useRouter();
+  const updateUser = useAuthStore((s) => s.updateUser);
+
+  const handleBack = useCallback(() => {
+    router.back();
+  }, [router]);
+
+  const [accountType, setAccountType] = useState<AccountType>('demo');
+  const [interfaceMode, setInterfaceMode] = useState<InterfaceMode>('simple');
+
+  const handleComplete = useCallback(() => {
+    // Save user preferences — map onboarding types to auth store types
+    const accountTypeMap: Record<AccountType, 'retail' | 'day_trader'> = {
+      demo: 'retail',
+      live: 'day_trader',
+    };
+    updateUser({
+      accountType: accountTypeMap[accountType],
+    });
+
+    // Navigate to home
+    router.replace('/(tabs)');
+  }, [accountType, updateUser, router]);
+
+  return (
+    <View style={{ flex: 1 }} accessibilityLabel="Onboarding screen" accessibilityRole="none">
+      <OnboardingScreenLayout
+        accountType={accountType}
+        onAccountTypeChange={setAccountType}
+        interfaceMode={interfaceMode}
+        onInterfaceModeChange={setInterfaceMode}
+        onComplete={handleComplete}
+        onBack={handleBack}
+      />
+    </View>
+  );
+}
