@@ -14,7 +14,7 @@ import type { Breakpoint, ResponsiveValue } from '../theme/responsive';
 const REGULAR_MIN = 768;
 const EXPANDED_MIN = 1024;
 
-function getBreakpoint(width: number): Breakpoint {
+export function getBreakpoint(width: number): Breakpoint {
   if (width >= EXPANDED_MIN) return 'expanded';
   if (width >= REGULAR_MIN) return 'regular';
   return 'compact';
