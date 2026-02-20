@@ -13,7 +13,6 @@ import { TradingInterface } from '@/components/composites/TradingInterface';
 export default function TradeExecuteScreen(): React.JSX.Element {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { theme } = useUnistyles();
 
   const handleBack = useCallback(() => {
     if (router.canGoBack()) {
@@ -24,14 +23,13 @@ export default function TradeExecuteScreen(): React.JSX.Element {
   return (
     <View style={styles.container} accessibilityLabel="Trade Execution screen" accessibilityRole="none">
       <View style={[styles.header, { paddingTop: insets.top }]}>
-        <Pressable
+        <IconButton
+          name="chevron-back"
           onPress={handleBack}
           accessibilityLabel="Go back"
-          accessibilityRole="button"
-          hitSlop={8}
-        >
-          <Ionicons name="chevron-back" size={28} color={theme.colors.label} />
-        </Pressable>
+          size={28}
+          variant="ghost"
+        />
       </View>
       <TradingInterface />
     </View>
