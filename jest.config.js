@@ -11,6 +11,6 @@ module.exports = {
     '^react-native-unistyles$': '<rootDir>/__mocks__/react-native-unistyles.ts',
     '^react-native-reanimated$': '<rootDir>/__mocks__/react-native-reanimated.ts',
     '^@expo/vector-icons$': '<rootDir>/__mocks__/@expo/vector-icons.ts',
-      '^react-native-safe-area-context$': '<rootDir>/__mocks__/react-native-safe-area-context.tsx',
+    '^react-native-safe-area-context$': '<rootDir>/__mocks__/react-native-safe-area-context.tsx',
   },
 };
