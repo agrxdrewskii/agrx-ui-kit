@@ -1,9 +1,7 @@
-import Animated from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-test('probe animated', () => {
+test('probe safe area', () => {
   // eslint-disable-next-line no-console
-  console.log('Animated:', JSON.stringify(Object.keys(Animated || {})));
-  // eslint-disable-next-line no-console
-  console.log('View:', typeof (Animated as { View?: unknown })?.View);
+  console.log('useSafeAreaInsets:', typeof useSafeAreaInsets);
   expect(true).toBe(true);
 });
