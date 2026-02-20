@@ -2,9 +2,11 @@
 // Tier 1 Composite - Text label that displays different strings based on Simple/Advanced mode
 
 import React, { memo } from 'react';
-import { Text, TextStyle } from 'react-native';
+import type { TextStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 import { useModeStore } from '../../stores/useModeStore';
+
+import { Text } from '../primitives';
 
 export interface ModeAwareLabelProps {
   simple: React.ReactNode;
