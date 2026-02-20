@@ -1,7 +1,7 @@
 // src/components/composites/ThemedButton.tsx
 // Tier 1 Composite - Button that uses market-aware ColorPalette
 
-import { memo } from 'react';
+import React, { memo } from 'react';
 import { View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
