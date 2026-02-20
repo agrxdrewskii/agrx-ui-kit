@@ -1,6 +1,7 @@
 // src/__tests__/layouts/SingleFieldLayout.test.tsx
 
 import React from 'react';
+import { Text } from 'react-native';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import { SingleFieldLayout } from '@/components/layouts/SingleFieldLayout';
 
