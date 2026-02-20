@@ -1,10 +1,12 @@
 // src/components/primitives/DemoModeBanner.tsx
 // Tier 0 Primitive - Demo mode banner component
 
-import { memo } from 'react';
-import { View, Text } from 'react-native';
+import React, { memo } from 'react';
+import { View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
+
+import { Text } from '../primitives';
 
 export interface DemomodebannerProps {
   children: React.ReactNode;
