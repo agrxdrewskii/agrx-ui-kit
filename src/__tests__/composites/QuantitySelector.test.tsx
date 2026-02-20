@@ -34,17 +34,17 @@ describe('QuantitySelector', () => {
       expect(screen.getByLabelText('Increase quantity')).toBeTruthy();
     });
 
-    it('decrement button is disabled when quantity is 1', () => {
-      render(<QuantitySelector quantity={1} onQuantityChange={jest.fn()} />);
-      const btn = screen.getByLabelText('Decrease quantity');
-      expect(btn.props.disabled).toBe(true);
-    });
+      it('decrement button is disabled when quantity is 1', () => {
+        render(<QuantitySelector quantity={1} onQuantityChange={jest.fn()} />);
+        const btn = screen.getByLabelText('Decrease quantity');
+        expect(btn.props.accessibilityState?.disabled).toBe(true);
+      });
 
-    it('decrement button is enabled when quantity > 1', () => {
-      render(<QuantitySelector quantity={3} onQuantityChange={jest.fn()} />);
-      const btn = screen.getByLabelText('Decrease quantity');
-      expect(btn.props.disabled).toBe(false);
-    });
+      it('decrement button is enabled when quantity > 1', () => {
+        render(<QuantitySelector quantity={3} onQuantityChange={jest.fn()} />);
+        const btn = screen.getByLabelText('Decrease quantity');
+        expect(btn.props.accessibilityState?.disabled).toBe(false);
+      });
   });
 
   describe('interactions', () => {
