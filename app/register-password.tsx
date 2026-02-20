@@ -1,7 +1,7 @@
 // app/register-password.tsx
 // Registration Step 2: Password
 
-import { useCallback } from 'react';
+import React, { useCallback } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { FormField } from '@/components/composites';
