@@ -1,7 +1,7 @@
 // app/onboarding.tsx
 // Onboarding screen - Guided setup for account type and interface mode
 
-import { useState, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
