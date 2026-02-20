@@ -212,8 +212,8 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.tertiaryLabel,
   },
   headerSpacer: {
-      width: theme.sizes.avatarMd,
-    },
+    width: theme.sizes.avatarMd,
+  },
   progressWrapper: {
     marginHorizontal: theme.spacing.p4,
   },
