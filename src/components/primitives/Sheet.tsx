@@ -126,7 +126,7 @@ function SheetComponent({
     close: () => ref.current?.close(),
   }), []);
 
-    return (
+  return (
       <SheetContext.Provider value={ctx}>
         <BottomSheetLib
           ref={ref}
