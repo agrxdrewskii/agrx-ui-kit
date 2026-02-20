@@ -127,31 +127,31 @@ function SheetComponent({
   }), []);
 
   return (
-      <SheetContext.Provider value={ctx}>
-        <BottomSheetLib
-          ref={ref}
-          index={visible ? 0 : -1}
-          snapPoints={resolvedSnapPoints}
-          onChange={handleSheetChanges}
-          enablePanDownToClose={enablePanDownToClose}
-          backdropComponent={renderBackdrop}
-          backgroundStyle={{
-            backgroundColor: theme.colors.secondaryBackground,
-            borderTopLeftRadius: theme.radii.xl,
-            borderTopRightRadius: theme.radii.xl,
-          }}
-          handleIndicatorStyle={{ backgroundColor: theme.colors.separator }}
+    <SheetContext.Provider value={ctx}>
+      <BottomSheetLib
+        ref={ref}
+        index={visible ? 0 : -1}
+        snapPoints={resolvedSnapPoints}
+        onChange={handleSheetChanges}
+        enablePanDownToClose={enablePanDownToClose}
+        backdropComponent={renderBackdrop}
+        backgroundStyle={{
+          backgroundColor: theme.colors.secondaryBackground,
+          borderTopLeftRadius: theme.radii.xl,
+          borderTopRightRadius: theme.radii.xl,
+        }}
+        handleIndicatorStyle={{ backgroundColor: theme.colors.separator }}
+      >
+        <View
+          accessibilityViewIsModal={visible}
+          importantForAccessibility={visible ? 'yes' : 'no-hide-descendants'}
+          style={styles.sheetContent}
         >
-          <View
-            accessibilityViewIsModal={visible}
-            importantForAccessibility={visible ? 'yes' : 'no-hide-descendants'}
-            style={styles.sheetContent}
-          >
-            {children}
-          </View>
-        </BottomSheetLib>
-      </SheetContext.Provider>
-    );
+          {children}
+        </View>
+      </BottomSheetLib>
+    </SheetContext.Provider>
+  );
 }
 
 SheetComponent.displayName = 'Sheet';
