@@ -1,24 +1,29 @@
 // src/__tests__/primitives/ProgressBar.test.tsx
+// Note: RNTL does not map accessibilityRole="progressbar" to the ARIA "progressbar" role
+// in its query engine. We query by accessibilityLabel instead — which is the correct
+// user-facing identifier and the label screen readers announce.
 
 import React from 'react';
 import { render, screen } from '@testing-library/react-native';
 import { ProgressBar } from '@/components/primitives/ProgressBar';
 
+const DEFAULT_LABEL = 'Progress';
+
 describe('ProgressBar', () => {
   describe('rendering', () => {
     it('renders without crashing', () => {
       render(<ProgressBar progress={50} />);
-      expect(screen.getByRole('progressbar')).toBeTruthy();
+      expect(screen.getByLabelText(DEFAULT_LABEL)).toBeTruthy();
     });
 
     it('renders at 0%', () => {
       render(<ProgressBar progress={0} />);
-      expect(screen.getByRole('progressbar')).toBeTruthy();
+      expect(screen.getByLabelText(DEFAULT_LABEL)).toBeTruthy();
     });
 
     it('renders at 100%', () => {
       render(<ProgressBar progress={100} />);
-      expect(screen.getByRole('progressbar')).toBeTruthy();
+      expect(screen.getByLabelText(DEFAULT_LABEL)).toBeTruthy();
     });
   });
 
@@ -43,9 +48,10 @@ describe('ProgressBar', () => {
   });
 
   describe('accessibility', () => {
-    it('has accessibilityRole="progressbar"', () => {
+    it('has accessibilityRole="progressbar" on the container', () => {
       render(<ProgressBar progress={40} />);
-      expect(screen.getByRole('progressbar')).toBeTruthy();
+      const bar = screen.getByLabelText(DEFAULT_LABEL);
+      expect(bar.props.accessibilityRole).toBe('progressbar');
     });
 
     it('defaults accessibilityLabel to "Progress"', () => {
