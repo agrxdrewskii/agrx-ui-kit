@@ -2,12 +2,12 @@
 // Screen route for trade execution
 
 import React, { useCallback } from 'react';
-import { View, Pressable } from 'react-native';
+import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { useUnistyles } from 'react-native-unistyles';
+
+import { IconButton } from '@/components/primitives';
 import { TradingInterface } from '@/components/composites/TradingInterface';
 
 export default function TradeExecuteScreen(): React.JSX.Element {
