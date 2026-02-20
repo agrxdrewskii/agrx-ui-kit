@@ -28,11 +28,15 @@ function TooltipComponent({ children, style, content }: TooltipProps): React.JSX
       >
         {children}
       </Pressable>
-      {visible && (
-        <View style={styles.tooltip}>
-          <Text variant="caption1" style={styles.text}>{content}</Text>
-        </View>
-      )}
+        {visible && (
+          <View
+            style={styles.tooltip}
+            accessibilityLiveRegion="polite"
+            accessibilityRole="tooltip"
+          >
+            <Text variant="caption1" style={styles.text}>{content}</Text>
+          </View>
+        )}
     </View>
   );
 }
