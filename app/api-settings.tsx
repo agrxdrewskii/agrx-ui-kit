@@ -11,6 +11,7 @@ import { RevokeApiKeyConfirmation } from '@/components/composites/RevokeApiKeyCo
 import type { ApiKey, ApiPermission } from '@/components/composites/ApiKeyRow';
 import type { WebhookConfig } from '@/components/composites/WebhookConfigCard';
 import type { ApiEndpoint } from '@/components/composites/ApiDocsPreview';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock data ───────────────────────────────────────────────────────
 

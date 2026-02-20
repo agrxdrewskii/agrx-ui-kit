@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { DemoModeScreenLayout } from '@/components/layouts/DemoModeScreenLayout';
 import type { LeaderboardEntry } from '@/components/composites/CompetitionLeaderboard';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock data ────────────────────────────────────────────────────────────────
 

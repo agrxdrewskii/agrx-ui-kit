@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { LearnAndEarnHubLayout } from '@/components/layouts';
 import type { LearnModule } from '@/components/composites/ModuleListItem';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ────────────────────────────────────────────────────────────────
 const MOCK_MODULES: LearnModule[] = [

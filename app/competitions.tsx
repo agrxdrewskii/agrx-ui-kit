@@ -8,6 +8,7 @@ import { useRouter } from 'expo-router';
 import { CompetitionsListLayout } from '@/components/layouts/CompetitionsListLayout';
 import { CreateLeagueSheet } from '@/components/composites/CreateLeagueSheet';
 import type { CompetitionData } from '@/components/composites/CompetitionCard';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 

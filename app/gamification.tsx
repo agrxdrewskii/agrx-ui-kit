@@ -17,6 +17,7 @@ import {
 import type { Achievement } from '@/components/composites/AchievementBadge';
 import type { Challenge } from '@/components/composites/ChallengeCard';
 import type { LeaderboardRowEntry } from '@/components/composites/LeaderboardRow';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 

@@ -10,6 +10,7 @@ import { useRouter } from 'expo-router';
 import { Text, GlassCard, IconButton, Button, ProgressBar } from '@/components/primitives';
 import { QuizQuestion, RewardConfirmation } from '@/components/composites';
 import type { QuizQuestionData } from '@/components/composites/QuizQuestion';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Lesson Content ───────────────────────────────────────────────────────────
 const LESSONS = [

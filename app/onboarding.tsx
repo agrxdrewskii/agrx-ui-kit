@@ -11,6 +11,7 @@ import {
   type InterfaceMode,
 } from '@/components/layouts';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 export default function OnboardingScreen() {
   const router = useRouter();

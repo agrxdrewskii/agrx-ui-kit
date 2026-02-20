@@ -9,6 +9,7 @@ import {
   StrategyBuilderLayout,
 } from '@/components/layouts/StrategyBuilderLayout';
 import type {
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
   StrategyLeg,
   BacktestResult,
 } from '@/components/layouts/StrategyBuilderLayout';

@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { ResearchCenterLayout } from '@/components/layouts';
 import type { ScreenerFilter, ScreenerResult } from '@/components/composites';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ────────────────────────────────────────────────────
 const MOCK_SCREENER_RESULTS: ScreenerResult[] = [

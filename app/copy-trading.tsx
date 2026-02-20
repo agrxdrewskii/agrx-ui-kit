@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { CopyTradingLeaderboardLayout } from '@/components/layouts/CopyTradingLeaderboardLayout';
 import type { LeaderData } from '@/components/composites/LeaderboardItem';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 const MOCK_LEADERS: LeaderData[] = [
   {

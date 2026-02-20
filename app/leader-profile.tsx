@@ -8,6 +8,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LeaderProfileLayout } from '@/components/layouts/LeaderProfileLayout';
 import { CopyTraderConfirmationLayout } from '@/components/layouts/CopyTraderConfirmationLayout';
 import type { LeaderData } from '@/components/composites/LeaderboardItem';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 const LEADER: LeaderData = {
   id: '1',

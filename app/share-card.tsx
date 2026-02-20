@@ -9,6 +9,7 @@ import { ShareCardPreviewScreen } from '@/components/layouts/ShareCardPreviewScr
 import { ShareSuccessModal } from '@/components/layouts/ShareSuccessModal';
 import type { ShareCardData } from '@/components/composites/ShareCard';
 import type { SharePlatform } from '@/components/composites/ShareSheet';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 const MOCK_DATA: ShareCardData = {
   type: 'trade',

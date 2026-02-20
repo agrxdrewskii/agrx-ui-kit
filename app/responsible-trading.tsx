@@ -9,6 +9,7 @@ import { ResponsibleTradingSettingsLayout } from '@/components/layouts/Responsib
 import type { LossLimits } from '@/components/composites/LossLimitSetting';
 import type { BreakDuration } from '@/components/composites/TakeABreakModal';
 import type { NudgeData } from '@/components/composites/EducationalNudge';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 

@@ -9,6 +9,7 @@ import { Text, Checkbox } from '@/components/primitives';
 import { SingleFieldLayout } from '@/components/layouts';
 import { useRegistrationStore, useAuthStore } from '@/stores';
 import { ConfirmationDialog as ConfirmationDialog } from '@/components/composites';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 export default function RegisterTermsScreen() {
   const router = useRouter();

@@ -11,6 +11,7 @@ import {
   type LeagueMember,
 } from '@/components/layouts/LeagueDetailLayout';
 import type { CompetitionData } from '@/components/composites/CompetitionCard';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 

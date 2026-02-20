@@ -11,6 +11,7 @@ import { ThemeSelector, type ThemeName } from '@/components/composites/ThemeSele
 import { Text, Switch, GlassCard } from '@/components/primitives';
 import { useModeStore } from '@/stores/useModeStore';
 import { useThemeStore } from '@/stores/useThemeStore';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ─── Settings Row ────────────────────────────────────────────────────────────
 

@@ -8,6 +8,7 @@ import { useRouter } from 'expo-router';
 import { FormField } from '@/components/composites';
 import { SingleFieldLayout } from '@/components/layouts';
 import { useRegistrationStore } from '@/stores/useRegistrationStore';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 export default function RegisterConfirmPasswordScreen() {
   const router = useRouter();

@@ -9,6 +9,7 @@ import * as Clipboard from 'expo-clipboard';
 import { ReferralProgramScreenLayout } from '@/components/layouts/ReferralProgramScreenLayout';
 import type { ReferralStats } from '@/components/composites/ReferralCodeDisplay';
 import type { ReferralEntry } from '@/components/composites/ReferralHistoryList';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 

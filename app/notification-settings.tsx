@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { NotificationSettingsLayout } from '@/components/layouts/NotificationSettingsLayout';
 import type { NotificationCategory } from '@/components/composites/NotificationItem';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Screen ──────────────────────────────────────────────────────────────────
 

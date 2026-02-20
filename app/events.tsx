@@ -9,6 +9,7 @@ import { LiveEventsScreenLayout } from '@/components/layouts/LiveEventsScreenLay
 import type { MarketEvent } from '@/components/composites/EventCard';
 import type { PredictionPollData } from '@/components/composites/PredictionPoll';
 import type { NotificationBannerType } from '@/components/composites/NotificationBanner';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 

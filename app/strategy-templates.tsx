@@ -9,6 +9,7 @@ import {
   TemplateLibraryLayout,
 } from '@/components/layouts/TemplateLibraryLayout';
 import type { StrategyTemplate } from '@/components/composites/StrategyTemplateCard';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 

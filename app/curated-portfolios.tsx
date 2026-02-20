@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { CuratedPortfoliosScreenLayout } from '@/components/layouts/CuratedPortfoliosScreenLayout';
 import type { CuratedPortfolioData } from '@/components/composites/PortfolioCard';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock data ────────────────────────────────────────────────────────
 

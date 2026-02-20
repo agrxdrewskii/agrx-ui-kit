@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native-unistyles' ;
 import { useRouter } from 'expo-router';
 import { NotificationCenterLayout } from '@/components/layouts/NotificationCenterLayout';
 import type { NotificationItemData } from '@/components/composites/NotificationItem';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 

@@ -9,6 +9,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { MarketDataScreenLayout } from '@/components/layouts/MarketDataScreenLayout';
 import type { MarketDataPoint } from '@/components/layouts/MarketDataScreenLayout';
 import type { AssetMetric } from '@/components/composites/AssetDetails';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ─── Mock Data Lookup ────────────────────────────────────────────────────────
 

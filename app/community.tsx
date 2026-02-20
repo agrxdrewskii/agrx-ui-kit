@@ -8,6 +8,7 @@ import { useRouter } from 'expo-router';
 import { CommunityFeedLayout } from '@/components/layouts/CommunityFeedLayout';
 import type { CommunityPost } from '@/components/composites/PostCard';
 import type { TrendingTopic } from '@/components/composites/TrendingTopicsList';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock Data ───────────────────────────────────────────────────────────────
 

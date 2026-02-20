@@ -8,6 +8,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { PortfolioDetailLayout } from '@/components/layouts/PortfolioDetailLayout';
 import { InvestmentInputSheetLayout } from '@/components/composites/InvestmentInputSheetLayout';
 import type { CuratedPortfolioData } from '@/components/composites/PortfolioCard';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary' ; 
 
 // ── Mock portfolio ───────────────────────────────────────────────────
 
