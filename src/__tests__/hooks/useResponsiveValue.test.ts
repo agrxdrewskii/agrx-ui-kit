@@ -104,7 +104,9 @@ describe('useBreakpoint (hook integration)', () => {
       regular: [768, 1023],
       expanded: [1024, 9999],
     };
-    const [min, max] = thresholds[bpResult.current] ?? [];
+    const range = thresholds[bpResult.current];
+    if (range === undefined) throw new Error(`Unexpected breakpoint: ${bpResult.current}`);
+    const [min, max] = range;
     // Get a sample width that should map to this breakpoint
     const midpoint = Math.round((min + max) / 2);
     expect(getBreakpoint(midpoint)).toBe(bpResult.current);
