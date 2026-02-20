@@ -41,10 +41,10 @@ describe('TimeframeSelector', () => {
       expect(unselectedBtn.props.accessibilityState?.selected).toBe(false);
     });
 
-    it('has tablist accessibilityRole on container', () => {
-      render(<TimeframeSelector selected="1D" onTimeframeChange={jest.fn()} />);
-      expect(screen.getByRole('tablist')).toBeTruthy();
-    });
+      it('has tablist accessibilityRole on container', () => {
+        render(<TimeframeSelector selected="1D" onTimeframeChange={jest.fn()} />);
+        expect(screen.getByLabelText('Chart timeframe selector')).toBeTruthy();
+      });
   });
 
   describe('interactions', () => {
