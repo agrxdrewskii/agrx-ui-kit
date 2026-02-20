@@ -1,0 +1,7 @@
+{
+  "projectId": "0387949e-cf73-4d1d-abb4-46deb45accd7",
+  "createdAt": 1771619503913,
+  "version": "1.0",
+  "startupCommands": ["bun install; npx expo start --web --port 8081"],
+  "templateId": "any"
+}
