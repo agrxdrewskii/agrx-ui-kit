@@ -31,14 +31,14 @@ describe('SingleFieldLayout', () => {
       expect(screen.getByText('Step 1 of 5')).toBeTruthy();
     });
 
-    it('renders children in the slot', () => {
-      render(
-        <SingleFieldLayout {...defaultProps}>
-          {'field content'}
-        </SingleFieldLayout>,
-      );
-      expect(screen.getByText('field content')).toBeTruthy();
-    });
+      it('renders children in the slot', () => {
+        render(
+          <SingleFieldLayout {...defaultProps}>
+            <Text>field content</Text>
+          </SingleFieldLayout>,
+        );
+        expect(screen.getByText('field content')).toBeTruthy();
+      });
 
     it('renders Next button with default label', () => {
       render(<SingleFieldLayout {...defaultProps}>{null}</SingleFieldLayout>);
