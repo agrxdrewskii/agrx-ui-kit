@@ -3,6 +3,7 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { FormField } from '@/components/composites';
 import { SingleFieldLayout } from '@/components/layouts';
@@ -32,7 +33,7 @@ export default function RegisterPasswordScreen() {
   }, [previousStep, router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Register Password screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Register Password screen" accessibilityRole="none">
     <SingleFieldLayout
       title="Create Your Account"
       subtitle="Choose a secure password"
@@ -56,3 +57,9 @@ export default function RegisterPasswordScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

@@ -3,6 +3,7 @@
 
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import { FormField } from '@/components/composites';
 import { SingleFieldLayout } from '@/components/layouts';
@@ -26,7 +27,7 @@ export default function RegisterEmailScreen() {
   }, [canGoNext, nextStep, router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Register Email screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Register Email screen" accessibilityRole="none">
     <SingleFieldLayout
       title="Create Your Account"
       subtitle="Let's start with your email"
@@ -48,3 +49,9 @@ export default function RegisterEmailScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 

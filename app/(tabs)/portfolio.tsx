@@ -2,8 +2,9 @@
 // Portfolio tab — Full portfolio management with Greek ATHEX holdings
 
 import React, { useCallback, useMemo } from 'react';
-import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary';
 import { Alert, View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles';
+import { TabErrorBoundary } from '@/components/composites/TabErrorBoundary';
 import { PortfolioScreenLayout } from '@/components/layouts/PortfolioScreenLayout';
 import type {
   StockHolding,

@@ -3,6 +3,7 @@
 
 import React, { useState, useCallback } from 'react';
 import { View } from 'react-native';
+import { StyleSheet } from 'react-native-unistyles' ; 
 import { useRouter } from 'expo-router';
 import {
   OnboardingScreenLayout,
@@ -37,7 +38,7 @@ export default function OnboardingScreen() {
   }, [accountType, updateUser, router]);
 
   return (
-    <View style={{ flex: 1 }} accessibilityLabel="Onboarding screen" accessibilityRole="none">
+    <View style={styles.root} accessibilityLabel="Onboarding screen" accessibilityRole="none">
       <OnboardingScreenLayout
         accountType={accountType}
         onAccountTypeChange={setAccountType}
@@ -49,3 +50,9 @@ export default function OnboardingScreen() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+}) ; 
