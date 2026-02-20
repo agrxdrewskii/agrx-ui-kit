@@ -72,7 +72,7 @@ export default function GamificationScreen() {
       style={styles.root}
       contentContainerStyle={[
         styles.content,
-        { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 24 },
+        { paddingTop: insets.top + theme.spacing.p4, paddingBottom: insets.bottom + theme.spacing.p6 },
       ]}
       showsVerticalScrollIndicator={false}
       accessibilityLabel="Gamification screen"
