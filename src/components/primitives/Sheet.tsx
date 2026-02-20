@@ -167,6 +167,9 @@ export const Sheet = Object.assign(memo(SheetComponent), {
 // ── Styles ──────────────────────────────────────────────────────────────────
 
 const styles = StyleSheet.create((theme) => ({
+  sheetContent: {
+    flex: 1,
+  },
   handleContainer: {
     alignItems: 'center',
     paddingVertical: theme.spacing.p2,
