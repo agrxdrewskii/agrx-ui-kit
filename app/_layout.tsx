@@ -107,7 +107,7 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: 'transparent' as const },
+            contentStyle: { backgroundColor: 'transparent' },
           }}
         >
           {/* Registration flow — slide transitions */}
