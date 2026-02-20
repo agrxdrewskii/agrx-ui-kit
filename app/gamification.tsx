@@ -136,12 +136,12 @@ const styles = StyleSheet.create((theme) => ({
     marginHorizontal: -theme.spacing.p4,
   },
   backButton: {
-      width: theme.sizes.avatarMd,
-      height: theme.sizes.avatarMd,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: theme.radii.full,
-    },
+    width: theme.sizes.avatarMd,
+    height: theme.sizes.avatarMd,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.radii.full,
+  },
   headerTitle: {
     flex: 1,
     textAlign: 'center',
