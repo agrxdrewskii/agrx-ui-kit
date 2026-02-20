@@ -3,21 +3,20 @@
 import { renderHook } from '@testing-library/react-native';
 import { useResponsiveValue, useBreakpoint } from '@/hooks/useResponsiveValue';
 import type { ResponsiveValue } from '@/theme/responsive';
-import * as ReactNative from 'react-native';
 
-// Utility: mock window width for each test
+// jest-expo runs in jsdom; useWindowDimensions always returns the window size.
+// We mock the module directly so we can control the width in each test.
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  default: jest.fn(),
+}));
+
+import useWindowDimensions from 'react-native/Libraries/Utilities/useWindowDimensions';
+
+const mockUWD = useWindowDimensions as jest.Mock;
+
 function mockWidth(width: number) {
-  jest.spyOn(ReactNative, 'useWindowDimensions').mockReturnValue({
-    width,
-    height: 844,
-    scale: 2,
-    fontScale: 1,
-  });
+  mockUWD.mockReturnValue({ width, height: 844, scale: 2, fontScale: 1 });
 }
-
-afterEach(() => {
-  jest.restoreAllMocks();
-});
 
 const map: ResponsiveValue<string> = {
   compact: 'phone-value',
