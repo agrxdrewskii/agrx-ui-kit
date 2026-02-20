@@ -1,8 +1,10 @@
 // __mocks__/react-native-reanimated.ts
-// Reanimated comes with its own mock but we need explicit re-export to satisfy moduleNameMapper
+// Reanimated provides an official mock. Re-export it so jest.config.js
+// moduleNameMapper can point tests here without touching node_modules directly.
 
-export * from 'react-native-reanimated/mock';
-
-// Ensure useSharedValue + useAnimatedStyle used in usePress are callable in jsdom
-import Reanimated from 'react-native-reanimated/mock';
-export default Reanimated;
+// eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-assignment
+const Reanimated = require('react-native-reanimated/mock');
+// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+Reanimated.default = Reanimated;
+// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+module.exports = Reanimated;
