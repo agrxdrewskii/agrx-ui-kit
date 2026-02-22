@@ -150,7 +150,7 @@ const CenterFab = memo(function CenterFab() {
 
   return (
     <View style={styles.fabAnchor} pointerEvents="box-none">
-      <Animated.View style={pressStyle as ViewStyle}>
+      <Animated.View style={[styles.fabTouch, pressStyle as ViewStyle]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Quick actions"
