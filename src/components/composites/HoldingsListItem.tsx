@@ -3,6 +3,7 @@
 
 import React, { memo, useCallback } from 'react';
 import { View, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { Text, GlassCard } from '../primitives';
 import { SparklineChart } from '../charts/composites/SparklineChart';
@@ -16,7 +17,6 @@ export interface StockHolding {
   currentPrice: number;
   unrealizedPL: number;
   unrealizedPLPercent: number;
-  /** Optional 20-point sparkline for inline chart */
   sparkline?: TimeSeriesPoint[];
 }
 
@@ -25,12 +25,29 @@ export interface HoldingsListItemProps {
   onPress?: () => void;
 }
 
+// Deterministic color per symbol (cycles through palette)
+const ACCENT_COLORS = [
+  '#00A9CD',
+  '#AB78F7',
+  '#1DB46A',
+  '#D18501',
+  '#CA70D0',
+  '#008BC1',
+];
+
+function symbolAccentColor(symbol: string): string {
+  let hash = 0;
+  for (let i = 0; i < symbol.length; i++) hash = (hash * 31 + symbol.charCodeAt(i)) & 0xffff;
+  return ACCENT_COLORS[hash % ACCENT_COLORS.length] as string;
+}
+
 function HoldingsListItemComponent({
   holding,
   onPress,
 }: HoldingsListItemProps): React.JSX.Element {
-  useUnistyles();
+  const { theme } = useUnistyles();
   const isProfit = holding.unrealizedPL >= 0;
+  const accentColor = symbolAccentColor(holding.symbol);
 
   const handlePress = useCallback(() => {
     onPress?.();
@@ -41,52 +58,64 @@ function HoldingsListItemComponent({
 
   const content = (
     <GlassCard style={styles.card}>
-      {/* Top row: symbol circle + info + value */}
+      {/* ── Top row ─────────────────────────────────────────────── */}
       <View style={styles.topRow}>
-        <View style={styles.leftSection}>
-          <View style={styles.symbolCircle}>
-            <Text variant="headline" style={styles.symbolLetter}>
-              {holding.symbol.charAt(0)}
-            </Text>
-          </View>
-          <View style={styles.nameCol}>
-            <Text variant="headline" style={styles.symbol}>
-              {holding.symbol}
-            </Text>
-            <Text variant="caption1" style={styles.name}>
-              {holding.name}
-            </Text>
-          </View>
+        {/* Symbol avatar */}
+        <View style={[styles.symbolCircle, { backgroundColor: `${accentColor}22` }]}>
+          <Text variant="headline" style={{ fontFamily: theme.fontFamily.bold, color: accentColor }}>
+            {holding.symbol.charAt(0)}
+          </Text>
         </View>
 
-        {/* Inline sparkline */}
+        {/* Name + ticker */}
+        <View style={styles.nameCol}>
+          <Text variant="headline" style={styles.symbol}>{holding.symbol}</Text>
+          <Text variant="caption1" style={styles.name} numberOfLines={1}>{holding.name}</Text>
+        </View>
+
+        {/* Sparkline */}
         {holding.sparkline && holding.sparkline.length > 1 && (
           <View style={styles.sparklineCell}>
-            <SparklineChart data={holding.sparkline} height={28} strokeWidth={1.5} />
+            <SparklineChart data={holding.sparkline} height={32} strokeWidth={1.5} />
           </View>
         )}
 
+        {/* Value + P&L % */}
         <View style={styles.rightSection}>
           <Text variant="headline" style={styles.value}>
             €{currentValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </Text>
-          <Text
-            variant="caption1"
-            style={isProfit ? styles.plGain : styles.plLoss}
-          >
-            {plSign}€{Math.abs(holding.unrealizedPL).toFixed(2)} ({plSign}{Math.abs(holding.unrealizedPLPercent).toFixed(2)}%)
-          </Text>
+          <View style={styles.plRow}>
+            <Ionicons
+              name={isProfit ? 'caret-up' : 'caret-down'}
+              size={10}
+              color={isProfit ? theme.colors.gain : theme.colors.loss}
+            />
+            <Text variant="caption2" style={isProfit ? styles.plGain : styles.plLoss}>
+              {plSign}{Math.abs(holding.unrealizedPLPercent).toFixed(2)}%
+            </Text>
+          </View>
         </View>
       </View>
 
-      {/* Bottom row: quantity + avg price */}
-      <View style={styles.bottomRow}>
-        <Text variant="caption2" style={styles.metric}>
-          Qty: {holding.quantity}
-        </Text>
-        <Text variant="caption2" style={styles.metric}>
-          Avg: €{holding.averagePrice.toFixed(2)}
-        </Text>
+      {/* ── Bottom metrics ───────────────────────────────────────── */}
+      <View style={styles.metricsRow}>
+        <View style={styles.metricItem}>
+          <Text variant="caption2" style={styles.metricLabel}>Qty</Text>
+          <Text variant="caption1" style={styles.metricValue}>{holding.quantity}</Text>
+        </View>
+        <View style={styles.metricDivider} />
+        <View style={styles.metricItem}>
+          <Text variant="caption2" style={styles.metricLabel}>Avg Price</Text>
+          <Text variant="caption1" style={styles.metricValue}>€{holding.averagePrice.toFixed(2)}</Text>
+        </View>
+        <View style={styles.metricDivider} />
+        <View style={styles.metricItem}>
+          <Text variant="caption2" style={styles.metricLabel}>P&L</Text>
+          <Text variant="caption1" style={isProfit ? styles.plGain : styles.plLoss}>
+            {plSign}€{Math.abs(holding.unrealizedPL).toFixed(2)}
+          </Text>
+        </View>
       </View>
     </GlassCard>
   );
@@ -116,39 +145,32 @@ const styles = StyleSheet.create((theme) => ({
   },
   topRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  leftSection: {
-    flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.p3,
-    flex: 1,
   },
   symbolCircle: {
     width: theme.sizes.avatarMd,
     height: theme.sizes.avatarMd,
     borderRadius: theme.radii.full,
-    backgroundColor: theme.colors.tertiaryBackground,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  symbolLetter: {
-    ...theme.typography.headlineBold,
-    color: theme.colors.accent,
+    flexShrink: 0,
   },
   nameCol: {
-    gap: theme.spacing.p1,
+    flex: 1,
+    gap: theme.spacing.p0_5,
+    minWidth: 0,
   },
   symbol: {
     color: theme.colors.label,
+    fontFamily: theme.fontFamily.semiBold,
   },
   name: {
     color: theme.colors.secondaryLabel,
   },
   sparklineCell: {
     width: theme.sizes.sparklineWidth,
-    marginHorizontal: theme.spacing.p1,
+    flexShrink: 0,
   },
   rightSection: {
     alignItems: 'flex-end',
@@ -158,6 +180,11 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.label,
     fontFamily: theme.fontFamily.mono,
   },
+  plRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+  },
   plGain: {
     color: theme.colors.gain,
     fontFamily: theme.fontFamily.mono,
@@ -166,15 +193,29 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.loss,
     fontFamily: theme.fontFamily.mono,
   },
-  bottomRow: {
+  // Metrics bottom row
+  metricsRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingTop: theme.spacing.p3,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: theme.colors.separator,
-    paddingTop: theme.spacing.p2,
   },
-  metric: {
+  metricItem: {
+    flex: 1,
+    alignItems: 'center',
+    gap: theme.spacing.p0_5,
+  },
+  metricDivider: {
+    width: 1,
+    height: 20,
+    backgroundColor: theme.colors.separator,
+  },
+  metricLabel: {
     color: theme.colors.tertiaryLabel,
+  },
+  metricValue: {
+    color: theme.colors.label,
     fontFamily: theme.fontFamily.mono,
   },
 }));

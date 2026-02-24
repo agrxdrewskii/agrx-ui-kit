@@ -1,9 +1,9 @@
 // src/components/composites/OptionsChainRow.tsx
-// Tier 1 Composite — Single T-shaped row: call on left, strike center, put on right
+// Tier 1 Composite — Single-side chain row: Strike | Mark | Bid | Ask | IV%
+// Shown for either calls or puts depending on parent contractType.
 
 import React, { memo, useCallback } from 'react';
 import { View, Pressable } from 'react-native';
-import type { ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { Text } from '../primitives';
@@ -34,206 +34,304 @@ export interface OptionsChainRowProps {
   call?: OptionContract;
   put?: OptionContract;
   showGreeks: boolean;
+  contractType: 'call' | 'put';
   onContractPress: (contract: OptionContract) => void;
-  /** Current underlying price for moneyness-based color intensity */
   currentPrice?: number;
+  isSelected?: boolean;
 }
 
-interface ContractCellProps {
+const STRIKE_COL_WIDTH = 68;
+
+interface ChainRowCellProps {
   contract: OptionContract;
-  side: 'call' | 'put';
-  showGreeks: boolean;
-  onPress: () => void;
   strike: number;
-  priceColor: string;
-  itmBg: string | undefined;
+  isITM: boolean;
+  isATM: boolean;
+  isSelected: boolean;
+  showGreeks: boolean;
+  contractType: 'call' | 'put';
+  onPress: () => void;
 }
 
-const ContractCell = memo(function ContractCell({
+const ChainRowCell = memo(function ChainRowCell({
   contract,
-  side,
-  showGreeks,
-  onPress,
   strike,
-  priceColor,
-  itmBg,
-}: ContractCellProps) {
+  isITM,
+  isATM,
+  isSelected,
+  showGreeks,
+  contractType,
+  onPress,
+}: ChainRowCellProps) {
+  const { theme } = useUnistyles();
   const { animatedStyle, pressHandlers } = usePress('chip');
-  const bgStyle: ViewStyle | undefined = itmBg ? { backgroundColor: itmBg } : undefined;
+
+  const isCall = contractType === 'call';
+  const mark = (contract.bid + contract.ask) / 2;
+  const priceColor = isCall ? theme.colors.gain : theme.colors.loss;
+
+  const rowBg = isSelected
+    ? isCall ? theme.colors.gainSoft : theme.colors.lossSoft
+    : isITM
+      ? isCall
+        ? 'rgba(29, 180, 106, 0.06)' as const
+        : 'rgba(239, 102, 97, 0.06)' as const
+      : undefined;
 
   return (
-    <Animated.View style={[{ flex: 1 }, animatedStyle]}>
+    <Animated.View style={animatedStyle}>
       <Pressable
         onPress={onPress}
         {...pressHandlers}
-        style={[styles.contractCell, bgStyle]}
-        accessibilityLabel={`${side} ${strike} bid ${contract.bid} ask ${contract.ask}`}
+        style={[
+          styles.row,
+          isATM && styles.atmRow,
+          rowBg ? { backgroundColor: rowBg } : undefined,
+          isSelected && styles.selectedRow,
+        ]}
         accessibilityRole="button"
+        accessibilityLabel={`${contractType} ${strike}, mark ${mark.toFixed(2)}, bid ${contract.bid.toFixed(2)}, ask ${contract.ask.toFixed(2)}`}
+        accessibilityState={{ selected: isSelected }}
       >
-        <View style={styles.priceRow}>
-          <Text variant="caption2" style={styles.dimLabel}>Bid</Text>
-          <Text variant="caption2" style={styles.dimLabel}>Ask</Text>
-          <Text variant="caption2" style={styles.dimLabel}>Last</Text>
-        </View>
-        <View style={styles.priceRow}>
-          <Text variant="caption1" style={{ ...styles.monoValue, color: priceColor }}>
-            {contract.bid.toFixed(2)}
+        {/* Strike */}
+        <View style={styles.strikeCol}>
+          {isATM && <View style={[styles.atmIndicator, { backgroundColor: theme.colors.accent }]} />}
+            <Text
+              variant="caption1"
+              style={{
+                ...theme.typography.caption1SemiBold,
+                fontFamily: theme.fontFamily.mono,
+                color: isATM ? theme.colors.accent : theme.colors.label,
+              }}
+            >
+            {strike.toFixed(0)}
           </Text>
-          <Text variant="caption1" style={{ ...styles.monoValue, color: priceColor }}>
-            {contract.ask.toFixed(2)}
-          </Text>
-          <Text variant="caption1" style={{ ...styles.monoValue, color: priceColor }}>
-            {contract.last.toFixed(2)}
-          </Text>
-        </View>
-        <View style={styles.priceRow}>
-          <Text variant="caption2" style={styles.dimLabel}>Vol</Text>
-          <Text variant="caption2" style={styles.dimLabel}>OI</Text>
-          {showGreeks && <Text variant="caption2" style={styles.dimLabel}>Δ</Text>}
-        </View>
-        <View style={styles.priceRow}>
-          <Text variant="caption2" style={styles.metricValue}>
-            {contract.volume.toLocaleString()}
-          </Text>
-          <Text variant="caption2" style={styles.metricValue}>
-            {contract.openInterest.toLocaleString()}
-          </Text>
-          {showGreeks && (
-            <Text variant="caption2" style={styles.metricValue}>
-              {contract.greeks.delta.toFixed(2)}
+          {isITM && (
+            <Text variant="caption2" style={{ color: priceColor, opacity: 0.7, fontSize: 10 }}>
+              ITM
             </Text>
           )}
         </View>
+
+        {/* Mark */}
+        <View style={styles.dataCol}>
+            <Text
+              variant="subhead"
+              style={{
+                ...theme.typography.subheadSemiBold,
+                fontFamily: theme.fontFamily.mono,
+                color: priceColor,
+              }}
+            >
+            {mark.toFixed(2)}
+          </Text>
+        </View>
+
+        {/* Bid */}
+        <View style={styles.dataCol}>
+          <Text
+            variant="caption1"
+            style={{
+              fontFamily: theme.fontFamily.mono,
+              color: theme.colors.secondaryLabel,
+            }}
+          >
+            {contract.bid.toFixed(2)}
+          </Text>
+        </View>
+
+        {/* Ask */}
+        <View style={styles.dataCol}>
+          <Text
+            variant="caption1"
+            style={{
+              fontFamily: theme.fontFamily.mono,
+              color: theme.colors.secondaryLabel,
+            }}
+          >
+            {contract.ask.toFixed(2)}
+          </Text>
+        </View>
+
+        {/* IV% */}
+        <View style={styles.dataColNarrow}>
+          <Text
+            variant="caption1"
+            style={{
+              fontFamily: theme.fontFamily.mono,
+              color: theme.colors.tertiaryLabel,
+            }}
+          >
+            {(contract.iv * 100).toFixed(0)}%
+          </Text>
+        </View>
       </Pressable>
+
+      {/* Greeks / OI sub-row (shown when showGreeks is on) */}
+      {showGreeks && (
+        <View style={[styles.greeksSubRow, rowBg ? { backgroundColor: rowBg } : undefined]}>
+          <View style={styles.greeksInner}>
+            <Text variant="caption2" style={styles.greekItem}>
+              <Text variant="caption2" style={styles.greekLabel}>Δ </Text>
+              {contract.greeks.delta.toFixed(2)}
+            </Text>
+            <Text variant="caption2" style={styles.greekItem}>
+              <Text variant="caption2" style={styles.greekLabel}>Γ </Text>
+              {contract.greeks.gamma.toFixed(4)}
+            </Text>
+            <Text variant="caption2" style={styles.greekItem}>
+              <Text variant="caption2" style={styles.greekLabel}>Θ </Text>
+              {contract.greeks.theta.toFixed(4)}
+            </Text>
+            <Text variant="caption2" style={styles.greekItem}>
+              <Text variant="caption2" style={styles.greekLabel}>OI </Text>
+              {contract.openInterest >= 1000
+                ? `${(contract.openInterest / 1000).toFixed(0)}K`
+                : String(contract.openInterest)}
+            </Text>
+            <Text variant="caption2" style={styles.greekItem}>
+              <Text variant="caption2" style={styles.greekLabel}>Vol </Text>
+              {contract.volume >= 1000
+                ? `${(contract.volume / 1000).toFixed(0)}K`
+                : String(contract.volume)}
+            </Text>
+          </View>
+        </View>
+      )}
     </Animated.View>
   );
 });
+ChainRowCell.displayName = 'ChainRowCell';
 
 function OptionsChainRowComponent({
   strike,
   call,
   put,
   showGreeks,
+  contractType,
   onContractPress,
   currentPrice,
+  isSelected = false,
 }: OptionsChainRowProps): React.JSX.Element {
   const { theme } = useUnistyles();
 
-  const handleCallPress = useCallback(() => {
-    if (call) onContractPress(call);
-  }, [call, onContractPress]);
+  const contract = contractType === 'call' ? call : put;
 
-  const handlePutPress = useCallback(() => {
-    if (put) onContractPress(put);
-  }, [put, onContractPress]);
+  const handlePress = useCallback(() => {
+    if (contract) onContractPress(contract);
+  }, [contract, onContractPress]);
 
-  const renderSide = (
-    contract: OptionContract | undefined,
-    side: 'call' | 'put',
-    onPress: () => void,
-  ) => {
-    if (!contract) {
-      return (
-        <View style={styles.emptyCell}>
-          <Text variant="caption1" style={styles.dash}>—</Text>
-        </View>
-      );
-    }
+  const isATM =
+    currentPrice !== undefined &&
+    Math.abs(currentPrice - strike) === Math.min(
+      ...([call, put]
+        .filter(Boolean)
+        .map((c) => Math.abs((c as OptionContract).strike - currentPrice))),
+    ) &&
+    Math.abs(currentPrice - strike) < 20;
 
-    const priceColor = side === 'call' ? theme.colors.gain : theme.colors.loss;
-
-    // Compute moneyness depth for gradient ITM shading
-    let itmBg: string | undefined;
-    if (contract.isITM && currentPrice && currentPrice > 0) {
-      const depth = Math.min(1, Math.abs(currentPrice - strike) / currentPrice / 0.1);
-      const _baseOpacity = 0.06 + depth * 0.14; // Range: 0.06 to 0.20
-      const tintColor = side === 'call' ? theme.colors.gainTint : theme.colors.lossTint;
-      // Use the tint token as base, overlay with tertiaryBackground for extra depth
-      itmBg = depth > 0.3 ? tintColor : theme.colors.tertiaryBackground;
-    }
-
+  if (!contract) {
     return (
-      <ContractCell
-        contract={contract}
-        side={side}
-        showGreeks={showGreeks}
-        onPress={onPress}
-        strike={strike}
-        priceColor={priceColor}
-        itmBg={itmBg}
-      />
+      <View style={styles.emptyRow}>
+        <View style={styles.strikeCol}>
+          <Text variant="caption1" style={{ fontFamily: theme.fontFamily.mono, color: theme.colors.quaternaryLabel }}>
+            {strike.toFixed(0)}
+          </Text>
+        </View>
+        <Text variant="caption1" style={styles.dash}>—</Text>
+      </View>
     );
-  };
+  }
 
   return (
-    <View style={styles.row}>
-      {renderSide(call, 'call', handleCallPress)}
-      <View style={styles.strikeCell}>
-        <Text variant="body" style={styles.strikeText}>{strike.toFixed(0)}</Text>
-      </View>
-      {renderSide(put, 'put', handlePutPress)}
-    </View>
+    <ChainRowCell
+      contract={contract}
+      strike={strike}
+      isITM={contract.isITM}
+      isATM={isATM}
+      isSelected={isSelected}
+      showGreeks={showGreeks}
+      contractType={contractType}
+      onPress={handlePress}
+    />
   );
 }
 
 OptionsChainRowComponent.displayName = 'OptionsChainRow';
-
 export const OptionsChainRow = memo(OptionsChainRowComponent);
 
 const styles = StyleSheet.create((theme) => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: theme.spacing.p1,
-    gap: theme.spacing.p1,
+    minHeight: 56,
+    paddingHorizontal: theme.spacing.p4,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: theme.colors.separator,
   },
-  contractCell: {
-    flex: 1,
-    padding: theme.spacing.p2,
-    borderRadius: theme.radii.sm,
-    gap: theme.spacing.p1,
+  atmRow: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: theme.colors.accent,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: theme.colors.accent,
   },
-  emptyCell: {
-    flex: 1,
-    padding: theme.spacing.p2,
-    borderRadius: theme.radii.sm,
-    backgroundColor: theme.colors.tertiaryBackground,
-    alignItems: 'center',
-    justifyContent: 'center',
-    minHeight: 60,
+  selectedRow: {
+    // background set inline
   },
 
-  priceRow: {
+  strikeCol: {
+    width: STRIKE_COL_WIDTH,
     flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  dimLabel: {
-    color: theme.colors.tertiaryLabel,
-    flex: 1,
-    textAlign: 'center',
-  },
-  monoValue: {
-    fontFamily: theme.fontFamily.mono,
-    flex: 1,
-    textAlign: 'center',
-  },
-  metricValue: {
-    color: theme.colors.secondaryLabel,
-    fontFamily: theme.fontFamily.mono,
-    flex: 1,
-    textAlign: 'center',
-  },
-  strikeCell: {
-    width: 64,
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: theme.spacing.p1,
   },
-  strikeText: {
+  atmIndicator: {
+    width: 3,
+    height: 14,
+    borderRadius: 2,
+  },
+  dataCol: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  dataColNarrow: {
+    width: 44,
+    alignItems: 'center',
+  },
+
+  // Greeks sub-row
+  greeksSubRow: {
+    paddingHorizontal: theme.spacing.p4,
+    paddingBottom: theme.spacing.p2,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: theme.colors.separator,
+  },
+  greeksInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.p4,
+  },
+  greekItem: {
     color: theme.colors.label,
-    ...theme.typography.bodyBold,
     fontFamily: theme.fontFamily.mono,
+    fontSize: 11,
+  },
+  greekLabel: {
+    color: theme.colors.tertiaryLabel,
+    fontSize: 11,
+  },
+
+  emptyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 56,
+    paddingHorizontal: theme.spacing.p4,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: theme.colors.separator,
   },
   dash: {
-    color: theme.colors.separator,
+    color: theme.colors.quaternaryLabel,
+    flex: 1,
+    textAlign: 'center',
   },
 }));

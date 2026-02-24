@@ -1,11 +1,9 @@
 // src/components/composites/OptionsChain.tsx
-// Tier 1 Composite — Column headers + list of OptionsChainRow
+// Tier 1 Composite — Scrollable FlashList of single-side OptionsChainRow items
 
 import React, { memo, useCallback } from 'react';
-import { View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { StyleSheet } from 'react-native-unistyles';
-import { Text } from '../primitives';
 import { OptionsChainRow } from './OptionsChainRow';
 import type { OptionContract } from './OptionsChainRow';
 
@@ -14,111 +12,57 @@ export interface OptionsChainProps {
   calls: Record<number, OptionContract>;
   puts: Record<number, OptionContract>;
   showGreeks: boolean;
+  contractType: 'call' | 'put';
   onContractPress: (contract: OptionContract) => void;
-  /** Current underlying price — used for ITM/OTM depth coloring */
   currentPrice?: number;
+  selectedContractId?: string;
 }
-
-const ChainHeader = memo(function ChainHeader() {
-  return (
-    <>
-      {/* Main header row */}
-      <View style={styles.headerRow}>
-        <View style={styles.sideHeader}>
-          <Text variant="caption1" style={styles.headerLabel}>Calls</Text>
-        </View>
-        <View style={styles.centerHeader}>
-          <Text variant="caption1" style={styles.headerLabel}>Strike</Text>
-        </View>
-        <View style={styles.sideHeader}>
-          <Text variant="caption1" style={styles.headerLabel}>Puts</Text>
-        </View>
-      </View>
-
-      {/* Sub-header row */}
-      <View style={styles.headerRow}>
-        <View style={styles.subHeaderSide}>
-          <Text variant="caption2" style={styles.subLabel}>Bid</Text>
-          <Text variant="caption2" style={styles.subLabel}>Ask</Text>
-          <Text variant="caption2" style={styles.subLabel}>Last</Text>
-        </View>
-        <View style={styles.centerHeader} />
-        <View style={styles.subHeaderSide}>
-          <Text variant="caption2" style={styles.subLabel}>Bid</Text>
-          <Text variant="caption2" style={styles.subLabel}>Ask</Text>
-          <Text variant="caption2" style={styles.subLabel}>Last</Text>
-        </View>
-      </View>
-    </>
-  );
-});
-ChainHeader.displayName = 'ChainHeader';
 
 function OptionsChainComponent({
   strikes,
   calls,
   puts,
   showGreeks,
+  contractType,
   onContractPress,
   currentPrice,
+  selectedContractId,
 }: OptionsChainProps): React.JSX.Element {
   const renderItem = useCallback(
-    ({ item: strike }: { item: number }) => (
-      <OptionsChainRow
-        strike={strike}
-        call={calls[strike]}
-        put={puts[strike]}
-        showGreeks={showGreeks}
-        onContractPress={onContractPress}
-        currentPrice={currentPrice}
-      />
-    ),
-    [calls, puts, showGreeks, onContractPress, currentPrice],
+    ({ item: strike }: { item: number }) => {
+      const contract = contractType === 'call' ? calls[strike] : puts[strike];
+      return (
+        <OptionsChainRow
+          strike={strike}
+          call={calls[strike]}
+          put={puts[strike]}
+          showGreeks={showGreeks}
+          contractType={contractType}
+          onContractPress={onContractPress}
+          currentPrice={currentPrice}
+          isSelected={contract?.id === selectedContractId}
+        />
+      );
+    },
+    [calls, puts, showGreeks, contractType, onContractPress, currentPrice, selectedContractId],
   );
 
   return (
     <FlashList
       data={strikes}
       renderItem={renderItem}
-
-      ListHeaderComponent={ChainHeader}
       keyExtractor={String}
+      contentContainerStyle={styles.listContent}
     />
   );
 }
 
 OptionsChainComponent.displayName = 'OptionsChain';
-
 const OptionsChain = memo(OptionsChainComponent);
 export { OptionsChain };
 
 const styles = StyleSheet.create((theme) => ({
-  container: {
-    gap: theme.spacing.p1,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: theme.spacing.p2,
-  },
-  sideHeader: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  centerHeader: {
-    width: 64,
-    alignItems: 'center',
-  },
-  headerLabel: {
-    ...theme.typography.caption1SemiBold,
-    color: theme.colors.secondaryLabel,
-  },
-  subHeaderSide: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  subLabel: {
-    color: theme.colors.tertiaryLabel,
+  listContent: {
+    paddingBottom: theme.spacing.p4,
   },
 }));

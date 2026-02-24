@@ -1,5 +1,5 @@
 // src/components/composites/GreeksDisplay.tsx
-// Tier 1 Composite — Horizontal row showing the four Greeks
+// Tier 1 Composite — Horizontal row: Delta, Gamma, Theta, Vega, IV, DTE
 
 import React, { memo } from 'react';
 import { View } from 'react-native';
@@ -12,12 +12,15 @@ export interface GreeksDisplayProps {
   gamma: number;
   theta: number;
   vega: number;
+  iv?: number;    // 0–1 ratio
+  dte?: number;   // days to expiration
 }
 
-interface GreekColumn {
-  simpleLabel: string;
-  advancedLabel: string;
-  value: number;
+interface GreekCol {
+  label: string;
+  advLabel: string;
+  value: string;
+  valueColor?: 'warn' | 'default';
 }
 
 function GreeksDisplayComponent({
@@ -25,44 +28,87 @@ function GreeksDisplayComponent({
   gamma,
   theta,
   vega,
+  iv,
+  dte,
 }: GreeksDisplayProps): React.JSX.Element {
   const mode = useModeStore((s) => s.mode);
   const isAdvanced = mode === 'advanced';
 
-  const columns: GreekColumn[] = [
-    { simpleLabel: 'Direction', advancedLabel: 'Delta', value: delta },
-    { simpleLabel: 'Acceleration', advancedLabel: 'Gamma', value: gamma },
-    { simpleLabel: 'Time Decay', advancedLabel: 'Theta', value: theta },
-    { simpleLabel: 'Volatility', advancedLabel: 'Vega', value: vega },
+  const columns: GreekCol[] = [
+    {
+      label: 'Direction',
+      advLabel: 'Delta',
+      value: delta < 0 ? `−${Math.abs(delta).toFixed(2)}` : delta.toFixed(2),
+    },
+    {
+      label: 'Accel',
+      advLabel: 'Gamma',
+      value: gamma.toFixed(4),
+    },
+    {
+      label: 'Decay',
+      advLabel: 'Theta',
+      value: theta < 0 ? `−${Math.abs(theta).toFixed(4)}` : theta.toFixed(4),
+    },
+    {
+      label: 'Vol',
+      advLabel: 'Vega',
+      value: vega.toFixed(4),
+    },
   ];
+
+  if (iv !== undefined) {
+    columns.push({
+      label: 'IV',
+      advLabel: 'IV',
+      value: `${(iv * 100).toFixed(1)}%`,
+    });
+  }
+
+  if (dte !== undefined) {
+    columns.push({
+      label: 'DTE',
+      advLabel: 'DTE',
+      value: `${dte}d`,
+      valueColor: dte <= 7 ? 'warn' : 'default',
+    });
+  }
 
   return (
     <View style={styles.container}>
-      {columns.map((col) => (
-        <View key={col.advancedLabel} style={styles.column}>
-          <Text variant="caption2" style={styles.label}>
-            {isAdvanced ? col.advancedLabel : col.simpleLabel}
-          </Text>
-          <Text variant="caption1" style={styles.value}>
-            {col.value < 0 ? '−' : ''}{Math.abs(col.value).toFixed(4)}
-          </Text>
-        </View>
+      {columns.map((col, idx) => (
+        <React.Fragment key={col.advLabel}>
+          <View style={styles.column}>
+            <Text variant="caption2" style={styles.label}>
+              {isAdvanced ? col.advLabel : col.label}
+            </Text>
+            <Text
+              variant="caption1"
+              style={col.valueColor === 'warn' ? styles.valueWarn : styles.value}
+            >
+              {col.value}
+            </Text>
+          </View>
+          {idx < columns.length - 1 && <View style={styles.divider} />}
+        </React.Fragment>
       ))}
     </View>
   );
 }
 
 GreeksDisplayComponent.displayName = 'GreeksDisplay';
-
 export const GreeksDisplay = memo(GreeksDisplayComponent);
 
 const styles = StyleSheet.create((theme) => ({
   container: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: theme.spacing.p2,
+    alignItems: 'center',
+    paddingVertical: theme.spacing.p3,
     paddingHorizontal: theme.spacing.p3,
-    gap: theme.spacing.p2,
+    borderRadius: theme.radii.md,
+    backgroundColor: theme.colors.tertiaryBackground,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: theme.colors.separator,
   },
   column: {
     flex: 1,
@@ -70,11 +116,21 @@ const styles = StyleSheet.create((theme) => ({
     gap: theme.spacing.p1,
   },
   label: {
-    color: theme.colors.secondaryLabel,
+    color: theme.colors.tertiaryLabel,
+    textAlign: 'center',
   },
   value: {
+    ...theme.typography.caption1SemiBold,
     color: theme.colors.label,
-    ...theme.typography.bodySemiBold,
     fontFamily: theme.fontFamily.mono,
+    textAlign: 'center',
+  },
+  valueWarn: {
+    color: theme.colors.warn,
+  },
+  divider: {
+    width: StyleSheet.hairlineWidth,
+    height: 28,
+    backgroundColor: theme.colors.separator,
   },
 }));

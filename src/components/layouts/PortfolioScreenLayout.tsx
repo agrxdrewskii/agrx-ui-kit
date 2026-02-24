@@ -2,7 +2,7 @@
 // Tier 2 Layout — Full portfolio screen composition, all data via props
 
 import React, { memo, useState, useCallback, useMemo } from 'react';
-import { View } from 'react-native';
+import { View, Pressable } from 'react-native';
 import Animated, { FadeIn, Easing } from 'react-native-reanimated';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
@@ -10,7 +10,7 @@ import { ScreenBackground } from '../primitives/ScreenBackground';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TAB_BAR_TOTAL_HEIGHT } from '../navigation/FloatingTabBar';
-import { Text, Button, Pill, EmptyState } from '../primitives';
+import { Text, Pill, EmptyState, SectionHeader } from '../primitives';
 import { PortfolioValueSummary } from '../composites/PortfolioValueSummary';
 import type { PnlMode } from '../composites/PortfolioValueSummary';
 import { PerformanceChart } from '../composites/PerformanceChart';
@@ -52,11 +52,11 @@ type PortfolioListItem =
   | { type: 'future'; data: FuturesPosition }
   | { type: 'dividend'; data: { latest?: LatestDividend; total: number } }
   | { type: 'health'; data: null }
-  | { type: 'quickActions'; data: null }
   | { type: 'txHeader'; data: null }
   | { type: 'txFilter'; data: null }
   | { type: 'transaction'; data: Transaction }
-  | { type: 'emptyCopied'; data: null };
+  | { type: 'emptyCopied'; data: null }
+  | { type: 'sectionLabel'; data: string };
 
 export interface PortfolioScreenLayoutProps {
   totalValue: number;
@@ -74,16 +74,13 @@ export interface PortfolioScreenLayoutProps {
   latestDividend?: LatestDividend;
   totalDividends: number;
   onExportTransactions: () => void;
-  /** Allocation slices for donut chart */
   allocationSlices?: AllocationSlice[];
-  /** Portfolio health data */
   portfolioHealth?: {
     diversificationScore: number;
     riskLevel: 'low' | 'medium' | 'high';
     topHoldingPercent: number;
     assetClasses: number;
   };
-  /** Quick action callbacks */
   onBuy?: () => void;
   onSell?: () => void;
   onDeposit?: () => void;
@@ -129,7 +126,6 @@ function PortfolioScreenLayoutComponent({
     setTxFilter(filter);
   }, []);
 
-  // ── Filter transactions ──────────────────────────────────────────────
   const filteredTransactions = useMemo(() => {
     if (txFilter === 'all') return transactions;
     return transactions.filter((tx) => {
@@ -148,7 +144,6 @@ function PortfolioScreenLayoutComponent({
     });
   }, [transactions, txFilter]);
 
-  // ── Format last updated time ──────────────────────────────────────────
   const formattedLastUpdated = useMemo(() => {
     if (!lastUpdated) return null;
     return lastUpdated.toLocaleTimeString('en-US', {
@@ -157,7 +152,6 @@ function PortfolioScreenLayoutComponent({
     });
   }, [lastUpdated]);
 
-  // ── Build flattened data array for FlashList ──────────────────────
   const listData = useMemo((): PortfolioListItem[] => {
     const items: PortfolioListItem[] = [];
 
@@ -167,40 +161,35 @@ function PortfolioScreenLayoutComponent({
     const showCopied = selectedTab === 'copied';
 
     if (showStocks) {
+      if (selectedTab === 'all') {
+        items.push({ type: 'sectionLabel', data: 'Stocks' });
+      }
       for (const h of stockHoldings) items.push({ type: 'stock', data: h });
     }
     if (showOptions) {
+      items.push({ type: 'sectionLabel', data: 'Options' });
       for (const p of optionsPositions) items.push({ type: 'option', data: p });
     }
     if (showFutures) {
+      items.push({ type: 'sectionLabel', data: 'Futures' });
       for (const p of futuresPositions) items.push({ type: 'future', data: p });
     }
     if (showCopied) {
       items.push({ type: 'emptyCopied', data: null });
     }
 
-    // Quick actions
-    if (onBuy || onSell || onDeposit) {
-      items.push({ type: 'quickActions', data: null });
-    }
-
-    // Portfolio health
     if (portfolioHealth) {
       items.push({ type: 'health', data: null });
     }
 
-    // Dividend card
     items.push({ type: 'dividend', data: { latest: latestDividend, total: totalDividends } });
-
-    // Transaction filter + header + rows
     items.push({ type: 'txFilter', data: null });
     items.push({ type: 'txHeader', data: null });
     for (const tx of filteredTransactions) items.push({ type: 'transaction', data: tx });
 
     return items;
-  }, [selectedTab, stockHoldings, optionsPositions, futuresPositions, latestDividend, totalDividends, filteredTransactions, onBuy, onSell, onDeposit, portfolioHealth]);
+  }, [selectedTab, stockHoldings, optionsPositions, futuresPositions, latestDividend, totalDividends, filteredTransactions, portfolioHealth]);
 
-  // ── FlashList callbacks ───────────────────────────────────────────
   const renderItem = useCallback(
     ({ item }: { item: PortfolioListItem }): React.JSX.Element => {
       switch (item.type) {
@@ -210,6 +199,8 @@ function PortfolioScreenLayoutComponent({
           return <OptionsPositionListItem position={item.data} />;
         case 'future':
           return <FuturesPositionListItem position={item.data} />;
+        case 'sectionLabel':
+          return <SectionHeader title={item.data} />;
         case 'emptyCopied':
           return (
             <EmptyState
@@ -217,50 +208,6 @@ function PortfolioScreenLayoutComponent({
               title="No copied positions yet"
               subtitle="Copy trades from top investors to build your portfolio"
             />
-          );
-        case 'quickActions':
-          return (
-            <View style={styles.quickActions}>
-              {onBuy && (
-                <Button
-                  variant="filled"
-                  colorScheme="gain"
-                  onPress={onBuy}
-                  style={styles.quickActionBtn}
-                >
-                  <Button.Icon>
-                    <Ionicons name="arrow-up-outline" size={18} color={theme.colors.background} />
-                  </Button.Icon>
-                  <Button.Text>Buy</Button.Text>
-                </Button>
-              )}
-              {onSell && (
-                <Button
-                  variant="filled"
-                  colorScheme="loss"
-                  onPress={onSell}
-                  style={styles.quickActionBtn}
-                >
-                  <Button.Icon>
-                    <Ionicons name="arrow-down-outline" size={18} color={theme.colors.background} />
-                  </Button.Icon>
-                  <Button.Text>Sell</Button.Text>
-                </Button>
-              )}
-              {onDeposit && (
-                <Button
-                  variant="filled"
-                  colorScheme="accent"
-                  onPress={onDeposit}
-                  style={styles.quickActionBtn}
-                >
-                  <Button.Icon>
-                    <Ionicons name="add-outline" size={18} color={theme.colors.background} />
-                  </Button.Icon>
-                  <Button.Text>Deposit</Button.Text>
-                </Button>
-              )}
-            </View>
           );
         case 'health':
           return portfolioHealth ? (
@@ -298,7 +245,7 @@ function PortfolioScreenLayoutComponent({
           return <TransactionHistoryRow transaction={item.data} />;
       }
     },
-    [onExportTransactions, onBuy, onSell, onDeposit, portfolioHealth, txFilter, handleTxFilterChange, theme],
+    [onExportTransactions, portfolioHealth, txFilter, handleTxFilterChange],
   );
 
   const keyExtractor = useCallback((item: PortfolioListItem, _index: number): string => {
@@ -311,14 +258,14 @@ function PortfolioScreenLayoutComponent({
         return `future-${item.data.contract.symbol}-${item.data.side}`;
       case 'transaction':
         return `tx-${item.data.id}`;
+      case 'sectionLabel':
+        return `sectionLabel-${item.data}`;
       case 'dividend':
         return 'dividend';
       case 'txHeader':
         return 'txHeader';
       case 'txFilter':
         return 'txFilter';
-      case 'quickActions':
-        return 'quickActions';
       case 'health':
         return 'health';
       case 'emptyCopied':
@@ -328,10 +275,11 @@ function PortfolioScreenLayoutComponent({
 
   const getItemType = useCallback((item: PortfolioListItem) => item.type, []);
 
-  // ── List header: value summary + chart + tabs ─────────────────────
+  // ── List header ─────────────────────────────────────────────────────
   const ListHeader = useMemo(
     () => (
       <View style={styles.headerSection}>
+        {/* Value summary card */}
         <PortfolioValueSummary
           totalValue={totalValue}
           cashAvailable={cashAvailable}
@@ -342,20 +290,69 @@ function PortfolioScreenLayoutComponent({
           pnlMode={pnlMode}
           onTogglePnlMode={handleTogglePnlMode}
         />
+
+        {/* ── Buy / Sell / Deposit ──────────────────────────────── */}
+        {(onBuy ?? onSell ?? onDeposit) && (
+          <View style={styles.actionRow}>
+            {onBuy && (
+              <Pressable
+                style={[styles.actionBtn, styles.buyBtn]}
+                onPress={onBuy}
+                accessibilityLabel="Buy"
+                accessibilityRole="button"
+              >
+                <Ionicons name="arrow-up" size={15} color="#FFFFFF" />
+                <Text variant="headline" style={styles.buyBtnText}>Buy</Text>
+              </Pressable>
+            )}
+            {onSell && (
+              <Pressable
+                style={[styles.actionBtn, styles.sellBtn]}
+                onPress={onSell}
+                accessibilityLabel="Sell"
+                accessibilityRole="button"
+              >
+                <Ionicons name="arrow-down" size={15} color="#FFFFFF" />
+                <Text variant="headline" style={styles.sellBtnText}>Sell</Text>
+              </Pressable>
+            )}
+            {onDeposit && (
+              <Pressable
+                style={[styles.actionBtn, styles.depositBtn]}
+                onPress={onDeposit}
+                accessibilityLabel="Deposit"
+                accessibilityRole="button"
+              >
+                <Ionicons name="add" size={15} color={theme.colors.accent} />
+                <Text variant="headline" style={styles.depositBtnText}>Deposit</Text>
+              </Pressable>
+            )}
+          </View>
+        )}
+
         {formattedLastUpdated && (
           <Text variant="caption2" style={styles.lastUpdated}>
-            Last updated: {formattedLastUpdated}
+            Updated {formattedLastUpdated}
           </Text>
         )}
+
+        {/* Performance chart */}
+        <PerformanceChart data={chartData} height={200} />
+
+        {/* Allocation donut */}
         {allocationSlices && allocationSlices.length > 0 && (
-          <DonutChart
-            slices={allocationSlices}
-            size={140}
-            centerLabel={`${allocationSlices.length} Assets`}
-            centerSubLabel="Allocation"
-          />
+          <View style={styles.allocationSection}>
+            <SectionHeader title="Allocation" />
+            <DonutChart
+              slices={allocationSlices}
+              size={140}
+              centerLabel={`${allocationSlices.length} Assets`}
+              centerSubLabel="Allocation"
+            />
+          </View>
         )}
-        <PerformanceChart data={chartData} height={220} />
+
+        {/* Tab bar */}
         <HeaderWithTabs selectedTab={selectedTab} onTabChange={handleTabChange} />
       </View>
     ),
@@ -373,6 +370,10 @@ function PortfolioScreenLayoutComponent({
       chartData,
       selectedTab,
       handleTabChange,
+      onBuy,
+      onSell,
+      onDeposit,
+      theme,
     ],
   );
 
@@ -397,6 +398,7 @@ function PortfolioScreenLayoutComponent({
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={ListHeader}
           ListFooterComponent={ListFooter}
+          ItemSeparatorComponent={() => <View style={styles.itemSeparator} />}
         />
       </View>
     </Animated.View>
@@ -417,30 +419,68 @@ const styles = StyleSheet.create((theme) => ({
   },
   content: {
     paddingHorizontal: theme.spacing.screenPx,
+    paddingBottom: theme.spacing.p4,
   },
+  // Header: generous vertical gap between each section block
   headerSection: {
-    gap: theme.spacing.p6,
-    paddingBottom: theme.spacing.p6,
+    gap: theme.spacing.p5,
+    paddingBottom: theme.spacing.p3,
   },
   lastUpdated: {
     color: theme.colors.tertiaryLabel,
-    textAlign: 'center',
-    marginTop: -theme.spacing.p4,
+    textAlign: 'right',
+    marginTop: -theme.spacing.p3,
   },
-  quickActions: {
+  allocationSection: {
+    gap: theme.spacing.p3,
+  },
+  // ── Action row ──────────────────────────────────────────────────────
+  actionRow: {
     flexDirection: 'row',
     gap: theme.spacing.p3,
-    justifyContent: 'center',
-    paddingVertical: theme.spacing.p4,
   },
-  quickActionBtn: {
+  actionBtn: {
     flex: 1,
-    maxWidth: 120,
+    height: 48,
+    borderRadius: theme.radii.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: theme.spacing.p2,
   },
+  buyBtn: {
+    backgroundColor: theme.colors.gain,
+  },
+  buyBtnText: {
+    color: '#FFFFFF',
+    fontFamily: theme.fontFamily.semiBold,
+  },
+  sellBtn: {
+    backgroundColor: theme.colors.loss,
+  },
+  sellBtnText: {
+    color: '#FFFFFF',
+    fontFamily: theme.fontFamily.semiBold,
+  },
+  depositBtn: {
+    backgroundColor: theme.colors.tertiaryBackground,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: theme.colors.separator,
+  },
+  depositBtnText: {
+    color: theme.colors.accent,
+    fontFamily: theme.fontFamily.semiBold,
+  },
+  // ── Item separator ──────────────────────────────────────────────────
+  itemSeparator: {
+    height: theme.spacing.p3,
+  },
+  // ── Transaction filter ──────────────────────────────────────────────
   txFilterContainer: {
     flexDirection: 'row',
     gap: theme.spacing.p2,
-    paddingVertical: theme.spacing.p3,
+    paddingTop: theme.spacing.p2,
+    paddingBottom: theme.spacing.p1,
     flexWrap: 'wrap',
   },
 }));

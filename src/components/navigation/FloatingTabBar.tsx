@@ -268,14 +268,15 @@ export const FloatingTabBar = memo(FloatingTabBarComponent);
 
 // ── Styles ──────────────────────────────────────────────────────────────────
 const styles = StyleSheet.create({
-  wrapper: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    paddingHorizontal: 12,
-  },
+    wrapper: {
+      position: 'absolute',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      alignItems: 'center',
+      paddingHorizontal: 12,
+      zIndex: 100,
+    },
   shell: {
     borderRadius: 9999,
     borderWidth: 0.5,
@@ -340,13 +341,14 @@ const styles = StyleSheet.create({
   spacer: {
     flex: 1,
   },
-  fabAnchor: {
-    position: 'absolute',
-    top: -FAB_RISE,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-  },
+    fabAnchor: {
+      position: 'absolute',
+      top: -FAB_RISE,
+      left: 0,
+      right: 0,
+      alignItems: 'center',
+      zIndex: 101,
+    },
   fabTouch: {
     width: FAB_SIZE,
     height: FAB_SIZE,

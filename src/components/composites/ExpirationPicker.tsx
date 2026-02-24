@@ -1,5 +1,5 @@
 // src/components/composites/ExpirationPicker.tsx
-// Tier 1 Composite — Horizontal scrolling pill selector for expiration dates
+// Tier 1 Composite — Horizontal scrolling expiration date chips (Robinhood/Webull style)
 
 import React, { memo, useCallback } from 'react';
 import { ScrollView, Pressable } from 'react-native';
@@ -9,77 +9,89 @@ import { Text } from '../primitives';
 import { usePress } from '../../hooks/usePress';
 
 export interface ExpirationPickerProps {
-  expirations: string[]; // ISO date strings
+  expirations: string[];
   selected: string;
   onSelect: (expiration: string) => void;
 }
 
-const MONTH_NAMES = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
+const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function formatExpiration(iso: string): string {
   const d = new Date(iso);
   return `${MONTH_NAMES[d.getMonth()]} ${d.getDate()}`;
 }
 
-interface ExpirationPillProps {
+function getDTE(iso: string): number {
+  return Math.max(0, Math.round((new Date(iso).getTime() - Date.now()) / 86_400_000));
+}
+
+interface ExpirationChipProps {
   exp: string;
   isSelected: boolean;
   onPress: () => void;
-  selectedBg: string;
-  defaultBg: string;
 }
 
-const ExpirationPill = memo(function ExpirationPill({
+const ExpirationChip = memo(function ExpirationChip({
   exp,
   isSelected,
   onPress,
-  selectedBg,
-  defaultBg,
-}: ExpirationPillProps) {
+}: ExpirationChipProps) {
+  const { theme } = useUnistyles();
   const { animatedStyle, pressHandlers } = usePress('chip');
+  const dte = getDTE(exp);
+  const isUrgent = dte <= 7;
+  const isWarn = dte > 7 && dte <= 14;
+
+  const dteLabelColor = isSelected
+    ? theme.colors.accentButtonText
+    : isUrgent
+      ? theme.colors.loss
+      : isWarn
+        ? theme.colors.warn
+        : theme.colors.tertiaryLabel;
+
   return (
     <Animated.View style={animatedStyle}>
       <Pressable
         onPress={onPress}
         {...pressHandlers}
-        style={[styles.pill, { backgroundColor: isSelected ? selectedBg : defaultBg }]}
-        accessibilityLabel={`Expiration ${formatExpiration(exp)}`}
+        style={[
+          styles.chip,
+          isSelected
+            ? { backgroundColor: theme.colors.accent, borderColor: theme.colors.accent }
+            : { backgroundColor: theme.colors.secondaryBackground, borderColor: theme.colors.cardBorder },
+        ]}
+        accessibilityLabel={`Expiration ${formatExpiration(exp)}, ${dte} days`}
         accessibilityRole="button"
+        accessibilityState={{ selected: isSelected }}
       >
-        <Text variant="caption1" style={isSelected ? styles.pillTextSelected : styles.pillText}>
+        <Text
+          variant="caption1"
+          style={{
+            ...theme.typography.caption1SemiBold,
+            color: isSelected ? theme.colors.accentButtonText : theme.colors.label,
+          }}
+        >
           {formatExpiration(exp)}
+        </Text>
+        <Text
+          variant="caption2"
+          style={{ color: dteLabelColor }}
+        >
+          {dte}d
         </Text>
       </Pressable>
     </Animated.View>
   );
 });
+ExpirationChip.displayName = 'ExpirationChip';
 
 function ExpirationPickerComponent({
   expirations,
   selected,
   onSelect,
 }: ExpirationPickerProps): React.JSX.Element {
-  const { theme } = useUnistyles();
-
-  const handleSelect = useCallback(
-    (exp: string) => () => {
-      onSelect(exp);
-    },
-    [onSelect],
-  );
+  const handleSelect = useCallback((exp: string) => () => { onSelect(exp); }, [onSelect]);
 
   return (
     <ScrollView
@@ -88,13 +100,11 @@ function ExpirationPickerComponent({
       contentContainerStyle={styles.scrollContent}
     >
       {expirations.map((exp) => (
-        <ExpirationPill
+        <ExpirationChip
           key={exp}
           exp={exp}
           isSelected={exp === selected}
           onPress={handleSelect(exp)}
-          selectedBg={theme.colors.accent}
-          defaultBg={theme.colors.secondaryBackground}
         />
       ))}
     </ScrollView>
@@ -102,27 +112,22 @@ function ExpirationPickerComponent({
 }
 
 ExpirationPickerComponent.displayName = 'ExpirationPicker';
-
 export const ExpirationPicker = memo(ExpirationPickerComponent);
 
 const styles = StyleSheet.create((theme) => ({
   scrollContent: {
-    paddingHorizontal: theme.spacing.p3,
+    paddingHorizontal: theme.spacing.p4,
+    paddingVertical: theme.spacing.p3,
     gap: theme.spacing.p2,
     alignItems: 'center',
-    paddingVertical: theme.spacing.p2,
   },
-  pill: {
-    paddingHorizontal: theme.spacing.p4,
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.p1,
+    paddingHorizontal: theme.spacing.p3,
     paddingVertical: theme.spacing.p2,
     borderRadius: theme.radii.full,
-  },
-
-  pillText: {
-    color: theme.colors.label,
-  },
-  pillTextSelected: {
-    ...theme.typography.caption1SemiBold,
-    color: theme.colors.accentButtonText,
+    borderWidth: 1,
   },
 }));
